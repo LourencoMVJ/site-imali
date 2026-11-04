@@ -1,0 +1,110 @@
+﻿@import "@fontsource-variable/inter";
+@import "@fontsource-variable/schibsted-grotesk";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Schibsted Grotesk Variable", "Inter Variable", sans-serif;
+
+  --color-brand-700: #3f7500;
+  --color-brand-600: #60a802;
+  --color-brand-500: #78c20f;
+  --color-brand-400: #9bdc2f;
+  --color-brand-100: #eaf6d2;
+  --color-ink: #0c0e0c;
+  --color-charcoal: #2d2d2d;
+  --color-surface: #f2f3f5;
+  --color-line: #e5e7e3;
+}
+
+html {
+  scroll-padding-top: 96px;
+}
+
+body {
+  background: #fff;
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizelegibility;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand-500);
+  outline-offset: 3px;
+}
+
+/* Brilho diagonal dos botões (inspirado no btn-shine da referência) */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: -50% 0;
+  z-index: -1;
+  width: 100%;
+  background: linear-gradient(90deg, #fff0 0 40%, #ffffff55 50%, #fff0 60% 100%);
+  transform: translateX(-100%) rotate(25deg);
+  animation: button-shine 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Loop contínuo: 2 das 4 cópias por ciclo, velocidade constante (~70px/s). */
+.marquee-track {
+  animation: marquee 48s linear infinite;
+  will-change: transform;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.float-slow {
+  animation: float-y 7s ease-in-out infinite;
+}
+
+.text-gradient-brand {
+  background: linear-gradient(100deg, var(--color-brand-700), var(--color-brand-500) 60%, var(--color-brand-400));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Marca d'água: só a forma do logótipo (máscara), a cor vem do background. */
+.logo-mark {
+  -webkit-mask: url("/imali/logo-mark.svg") no-repeat center / contain;
+  mask: url("/imali/logo-mark.svg") no-repeat center / contain;
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes button-shine {
+  0% { transform: translateX(-100%) rotate(25deg); }
+  50%, 100% { transform: translateX(150%) rotate(25deg); }
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-22px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-shine::after,
+  .float-slow {
+    animation: none;
+  }
+
+  /* A faixa de parceiros mantém o scroll (pedido do cliente), mas mais lenta e com pausa ao passar o rato. */
+  .marquee-track {
+    animation-duration: 90s;
+  }
+}
