@@ -258,6 +258,13 @@ export default function Cards() {
           </div>
         </div>
       </div>
+
+      <p className="relative mx-auto mt-10 max-w-[1180px] text-xs leading-relaxed text-ink/40 md:mt-14">
+        <span className="font-semibold uppercase tracking-widest text-ink/50">Nota:</span> Os cartões VISA iMali
+        estarão disponíveis brevemente.
+        <br />
+        Acompanha as nossas redes sociais e fica por dentro das novidades que estamos a preparar para ti.
+      </p>
     </section>
   );
 }

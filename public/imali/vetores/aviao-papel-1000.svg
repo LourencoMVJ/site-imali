@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="130 270 1010 610" role="img" aria-label="Avião de papel feito com uma nota de mil meticais">
+  <defs>
+    <linearGradient id="face-a" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c8ec92"/><stop offset=".55" stop-color="#a9dc78"/><stop offset="1" stop-color="#78c067"/>
+    </linearGradient>
+    <linearGradient id="face-b" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b6e27f"/><stop offset=".5" stop-color="#8dce6b"/><stop offset="1" stop-color="#58aa4b"/>
+    </linearGradient>
+    <linearGradient id="face-c" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6fb85c"/><stop offset="1" stop-color="#3f8f43"/>
+    </linearGradient>
+    <linearGradient id="face-d" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8ccb6b"/><stop offset="1" stop-color="#4b9d47"/>
+    </linearGradient>
+    <clipPath id="recorte-a"><polygon points="148,515 1128,285 440,705 335,660"/></clipPath>
+    <clipPath id="recorte-b"><polygon points="1128,285 1010,470 790,860 440,705"/></clipPath>
+  </defs>
+
+
+  <g id="aba-inferior">
+    <polygon points="335,660 440,705 380,858" fill="url(#face-c)"/>
+    <polygon points="440,705 790,860 560,765" fill="url(#face-d)"/>
+  </g>
+
+  <g id="face-nota">
+    <polygon points="148,515 1128,285 440,705 335,660" fill="url(#face-a)"/>
+    <g clip-path="url(#recorte-a)"><g transform="translate(148 515) rotate(-13.2)">
+      <rect x="40" y="4" width="260" height="92" rx="6" fill="#4a6272" opacity=".85"/>
+      <text x="170" y="76" font-family="Georgia,'Times New Roman',serif" font-weight="900" font-size="66" text-anchor="middle" fill="#dbe4e3">1000</text>
+      <ellipse cx="374" cy="118" rx="62" ry="88" fill="#8d9490" stroke="#2f4a46" stroke-width="6"/>
+      <path d="M322 200q0-44 52-50q52 6 52 50z" fill="#303634"/>
+      <ellipse cx="374" cy="106" rx="26" ry="34" fill="#4d4a47"/>
+      <text x="655" y="30" font-family="Georgia,'Times New Roman',serif" font-weight="900" font-size="34" text-anchor="middle" fill="#33504b">BANCO DE MOÇAMBIQUE</text>
+      <circle cx="587" cy="96" r="40" fill="#3b2f72"/><circle cx="587" cy="96" r="27" fill="#cfd2e8"/><circle cx="587" cy="96" r="12" fill="#8aa6d8"/>
+    </g></g>
+    <ellipse cx="338" cy="628" rx="40" ry="32" fill="#4aa14a" transform="rotate(-18 338 628)"/>
+  </g>
+
+  <g id="face-direita">
+    <polygon points="1128,285 1010,470 790,860 440,705" fill="url(#face-b)"/>
+    <g clip-path="url(#recorte-b)">
+      <g transform="translate(630 740) rotate(-15)" font-family="Georgia,'Times New Roman',serif" font-weight="900">
+        <text x="110" y="20" font-size="118" fill="#3f5e52" opacity=".92" text-anchor="middle">1000</text>
+        <text x="250" y="-150" font-size="40" fill="#2e4a42" text-anchor="middle">MIL</text>
+        <text x="236" y="-108" font-size="40" fill="#2e4a42" text-anchor="middle">METICAIS</text>
+      </g>
+      <polygon points="1128,285 1010,470 900,640 1050,470" fill="#5fae4f" opacity=".55"/>
+    </g>
+  </g>
+
+  <g id="vincos" fill="none" stroke="#e8f6d2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity=".7">
+    <path d="M148 515L1128 285"/>
+    <path d="M440 705L1128 285"/>
+    <path d="M440 705L790 860"/>
+  </g>
+</svg>

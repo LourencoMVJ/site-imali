@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="395 10 890 890" role="img" aria-label="Carteira preta com nota de 1000 meticais">
+  <defs>
+    <linearGradient id="couro" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c2c2e"/><stop offset=".35" stop-color="#141415"/><stop offset="1" stop-color="#050506"/>
+    </linearGradient>
+    <linearGradient id="costas" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3a3d"/><stop offset="1" stop-color="#0b0b0c"/>
+    </linearGradient>
+    <linearGradient id="tira" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f1f21"/><stop offset="1" stop-color="#060607"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4f5f6"/><stop offset=".45" stop-color="#9ea2a6"/><stop offset=".6" stop-color="#d9dcde"/><stop offset="1" stop-color="#7d8185"/>
+    </linearGradient>
+    <linearGradient id="nota" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d9efa6"/><stop offset=".5" stop-color="#b9e07a"/><stop offset="1" stop-color="#6fc063"/>
+    </linearGradient>
+    <clipPath id="recorte-nota"><rect width="764" height="364" rx="14"/></clipPath>
+  </defs>
+
+
+  <g id="costas-carteira">
+    <rect x="418" y="300" width="810" height="130" rx="52" fill="url(#costas)"/>
+    <path d="M440 330q10-16 40-16h700" fill="none" stroke="#6a6a6e" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <g id="nota-1000" transform="translate(458 240) rotate(-16.6)">
+    <g clip-path="url(#recorte-nota)">
+      <rect width="764" height="364" fill="url(#nota)"/>
+      <rect x="0" y="0" width="150" height="364" fill="#f6dfd0" opacity=".75"/>
+      <rect x="690" y="0" width="74" height="364" fill="#4fae4a" opacity=".55"/>
+      <rect x="150" y="10" width="540" height="50" fill="#2f4a46" opacity=".9"/>
+      <rect x="40" y="22" width="190" height="62" rx="8" fill="#3d5360"/>
+      <g fill="#cdd7d6" font-family="Georgia,'Times New Roman',serif" font-weight="900">
+        <text x="135" y="72" font-size="56" text-anchor="middle">1000</text>
+      </g>
+      <ellipse cx="301" cy="152" rx="84" ry="112" fill="#8d9490" stroke="#2f4a46" stroke-width="8"/>
+      <path d="M232 250q0-62 69-70q69 8 69 70z" fill="#303634"/>
+      <ellipse cx="301" cy="140" rx="36" ry="46" fill="#4d4a47"/>
+      <circle cx="479" cy="107" r="50" fill="#3b2f72"/><circle cx="479" cy="107" r="34" fill="#cfd2e8"/><circle cx="479" cy="107" r="16" fill="#8aa6d8"/>
+      <g fill="#243f3b" font-family="Georgia,'Times New Roman',serif" font-weight="900">
+        <text x="504" y="44" font-size="30" text-anchor="middle" fill="#e6f2c9">BANCO DE MOÇAMBIQUE</text>
+        <text x="638" y="222" font-size="38" text-anchor="middle">MIL</text>
+        <text x="638" y="262" font-size="38" text-anchor="middle">METICAIS</text>
+        <text x="610" y="338" font-size="104" text-anchor="middle" fill="#37574f" opacity=".95">1000</text>
+      </g>
+    </g>
+  </g>
+
+  <g id="corpo-carteira">
+    <rect x="1198" y="420" width="52" height="450" rx="30" fill="#0a0a0b"/>
+    <rect x="408" y="392" width="820" height="496" rx="92" fill="url(#couro)"/>
+    <path d="M440 452q0-52 60-52h630q70 0 78 52" fill="none" stroke="#7b7b80" stroke-width="3" opacity=".55"/>
+    <path d="M411 470q0-70 80-76" fill="none" stroke="#9a9aa0" stroke-width="2.5" opacity=".5"/>
+  </g>
+
+  <g id="tira-botao">
+    <path d="M1000 488h238a30 30 0 0 1 30 30v102a30 30 0 0 1-30 30h-238a42 42 0 0 1-42-42v-78a42 42 0 0 1 42-42z" fill="url(#tira)" stroke="#3b3b3f" stroke-width="3"/>
+    <circle cx="1068" cy="585" r="58" fill="#050506" opacity=".5"/>
+    <circle cx="1068" cy="582" r="52" fill="url(#metal)"/>
+    <circle cx="1068" cy="582" r="40" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>
+    <circle cx="1068" cy="582" r="8" fill="#e8eaec"/>
+  </g>
+</svg>
