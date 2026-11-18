@@ -14,14 +14,17 @@ export const links = {
   linkedin: "https://www.linkedin.com/company/imalimoz/",
   twitter: "https://twitter.com/imalimoz",
   original: "https://imali.co.mz",
+  imaliWay: "https://imaliway.co.mz/",
+  whatsapp: "https://wa.me/258846002000",
+  whatsappLabel: "(+258) 84 600 2000",
 };
 
+// `to`: rota (ou rota + âncora, "/#faq") navegada com o router.
 export const nav = [
-  { label: "Como funciona", href: "#como-funciona" },
-  { label: "Funcionalidades", href: "#funcionalidades" },
-  { label: "Cartões", href: "#cartoes" },
-  { label: "Comerciantes", href: "#comerciantes" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Como funciona", to: "/#como-funciona" },
+  { label: "Business", to: "/business" },
+  { label: "Tarifário", to: "/tarifario" },
+  { label: "Contactos", to: "/contactos" },
 ];
 
 // Parceiros/serviços da faixa abaixo do hero. `logo` aponta para public/logos;
@@ -85,20 +88,20 @@ export const accounts = [
       title: "API Gateway de pagamentos",
       text: "Liga o teu site, app ou sistema aos pagamentos iMali.",
     },
-    href: "#comerciantes",
+    href: "/business",
   },
 ];
 
 export const features = [
-  { icon: "QrCode", title: "Pagar com QR code", text: "Lê o código do comerciante, confirma com o PIN ou impressão digital e está pago." },
-  { icon: "HandCoins", title: "Receber", text: "Recebe dinheiro dos teus contactos lendo um QR code. É seguro e instantâneo." },
-  { icon: "Send", title: "Transferir", text: "Para contactos iMali, por QR code, e em breve para carteiras móveis e NIB." },
-  { icon: "Smartphone", title: "Recargas", text: "Recargas Vodacom, TMcel e Movitel, a qualquer hora." },
-  { icon: "Tv", title: "Pacotes de TV", text: "A subscrição acabou? Paga na app, sem sair de casa." },
-  { icon: "Zap", title: "Credelec", text: "Guarda vários contadores na lista e compra Credelec sempre que precisares." },
-  { icon: "Droplets", title: "Água", text: "Vê se tens facturas em dívida e paga do sofá de casa." },
-  { icon: "Users", title: "Pedir dinheiro", text: "Precisas de dinheiro à última hora? Pede a amigos e familiares na app." },
-  { icon: "Wallet", title: "Depósito", text: "Adiciona dinheiro por carteira móvel ou serviço bancário, com ENTIDADE e REFERÊNCIA." },
+  { icon: "QrCode", art: "telemovel-qr-code.png", title: "Pagar com QR code", text: "Lê o código do comerciante, confirma com o PIN ou impressão digital e está pago." },
+  { icon: "Wallet", art: "carteira-nota-1000.png", title: "Depósito", text: "Adiciona dinheiro por carteira móvel ou serviço bancário, com ENTIDADE e REFERÊNCIA." },
+  { icon: "Send", art: "aviao-papel-1000.png", title: "Transferir", text: "Para contactos iMali, por QR code, e em breve para carteiras móveis e NIB." },
+  { icon: "Banknote", art: "caixa-levantar.png", title: "Levantar", text: "Levanta o teu dinheiro quando precisares, com confirmação por PIN ou impressão digital." },
+  { icon: "HandCoins", art: "nota-receber.png", title: "Receber", text: "Recebe dinheiro dos teus contactos lendo um QR code. É seguro e instantâneo." },
+  { icon: "Smartphone", art: "recargas-cartoes.png", title: "Recargas", text: "Recargas Vodacom, TMcel e Movitel, a qualquer hora." },
+  { icon: "Zap", art: "raio-credelec.png", title: "Credelec", text: "Guarda vários contadores na lista e compra Credelec sempre que precisares." },
+  { icon: "Droplets", art: "gota-agua.png", title: "Água", text: "Vê se tens facturas em dívida e paga do sofá de casa." },
+  { icon: "Tv", art: "tv-pacotes.png", title: "Pacotes de TV", text: "A subscrição acabou? Paga na app, sem sair de casa." },
 ];
 
 export const comparison = {
@@ -139,24 +142,11 @@ export const cardVariants = [
 ];
 
 export const useCases = [
-  { title: "Restaurantes", text: "Paga a conta lendo o QR code do estabelecimento." },
-  { title: "Portagens", text: "Paga a portagem na hora, sem contacto com dinheiro." },
-  { title: "O informal", text: "Paga serviços de trabalhadores informais de forma rápida." },
-  { title: "Lojas e sites", text: "Compras em lojas e no comércio electrónico com o QR da loja." },
-  { title: "Escolas", text: "Subconta com cartão NFC para a cantina: carregas à distância e vês os consumos em tempo real." },
-];
-
-export const apiModes = [
-  "A Paytek gera o QR code iMali que apresentas ao cliente final.",
-  "Geras o teu próprio QR code e informas a Paytek do identificador, da loja iMali e do valor.",
-  "Na tua app de vendas, ofereces a opção de pagar com a conta iMali.",
-];
-
-export const merchantDocs = [
-  "Documento de identidade (BI ou Passaporte)",
-  "NUIT",
-  "Alvará ou Licença do Município",
-  "Certidão do registo comercial",
+  { title: "Escolas", image: "/imali/uso-escolas.webp", alt: "Aluna e mãe a ver o telemóvel à porta da escola", text: "Subconta com cartão NFC para a cantina: carregas à distância e vês os consumos em tempo real." },
+  { title: "Restaurantes", image: "/imali/uso-restaurantes.webp", alt: "Empregado mostra o QR code iMali a uma cliente num restaurante", text: "Paga a conta lendo o QR code do estabelecimento." },
+  { title: "Postos de combustível", image: "/imali/uso-combustivel.webp", alt: "Funcionário a abastecer uma viatura enquanto a condutora paga com o telemóvel", text: "Abastecer a viatura e pagar directamente pelo telemóvel." },
+  { title: "Comércio informal", image: "/imali/uso-comercio-informal.webp", alt: "Vendedora de mercado mostra o QR code a uma cliente", text: "Paga serviços de trabalhadores informais de forma rápida." },
+  { title: "Lojas e supermercados", image: "/imali/uso-lojas.webp", alt: "Cliente paga com o telemóvel lendo o QR code iMali na caixa de uma loja", text: "Compras em lojas e no comércio electrónico com o QR da loja." },
 ];
 
 export const faq = [
@@ -193,3 +183,65 @@ export const faq = [
     a: "Na aba MOVIMENTOS, separadas por categoria.",
   },
 ];
+
+// ——— Página iMali Business (factos de imali.co.mz/comerciantes e /adesao) ———
+export const businessModes = [
+  { title: "QR estático", text: "Um código fixo no teu estabelecimento, que o cliente lê para pagar." },
+  { title: "QR dinâmico", text: "Um código gerado para cada venda, com o valor a pagar." },
+  { title: "Pagamentos remotos", text: "Recebe pagamentos sem o cliente estar presente na loja." },
+];
+
+export const businessAdvantages = [
+  "Dinheiro imediatamente disponível",
+  "Pagamentos seguros e flexíveis para o cliente",
+  "Sem contacto físico com dinheiro ou equipamentos",
+  "Um serviço que atrai e fideliza clientes",
+];
+
+export const businessSteps = [
+  { title: "Contrato e formulário", text: "Assinas o contrato de comerciante iMali e preenches o formulário do teu negócio." },
+  { title: "Activação na plataforma", text: "O teu negócio é activado na plataforma iMali." },
+  { title: "Gestão em tempo real", text: "Acompanhas o detalhe de todas as operações à medida que acontecem." },
+  { title: "Formação da equipa", text: "Os teus funcionários recebem formação para usar o serviço." },
+  { title: "Serviço activo", text: "O serviço iMali é activado no teu negócio e podes começar a receber." },
+];
+
+export const merchantDocs = [
+  "Documento de identidade (BI ou Passaporte)",
+  "NUIT",
+  "Alvará ou Licença do Município",
+  "Certidão do registo comercial",
+];
+
+export const apiModes = [
+  "A Paytek gera o QR code iMali que apresentas ao cliente final.",
+  "Geras o teu próprio QR code e informas a Paytek do identificador, da loja iMali e do valor.",
+  "Na tua app de vendas, ofereces a opção de pagar com a conta iMali.",
+];
+
+// ——— Tarifário (fonte: PDF "Tarifário iMali V1.7, Maio de 2024"). Confirmar se está em vigor. ———
+export const tariff = {
+  version: "Tarifário iMali V1.7 · Maio de 2024",
+  note: "Todas as tarifas indicadas estão isentas de IVA e incluem a taxa de 2% relativa ao imposto de selo.",
+  free: [
+    { label: "Depositar dinheiro por carteira móvel", detail: "até 45.000,00 MT" },
+    { label: "Depositar dinheiro por pagamento de serviços", detail: "até 45.000,00 MT" },
+    { label: "Abrir conta iMali" },
+    { label: "Encerrar conta iMali" },
+    { label: "Criar subcontas" },
+    { label: "Alterar nome de utilizador" },
+    { label: "Alterar PIN" },
+    { label: "Pagar em comerciantes iMali" },
+    { label: "Comprar Credelec" },
+    { label: "Comprar recarga de telemóvel", detail: "TMcel, Vodacom e Movitel" },
+    { label: "Pagar pacotes de TV" },
+    { label: "Pagar factura de água" },
+    { label: "Transferir dinheiro para conta iMali" },
+    { label: "Receber dinheiro de conta iMali" },
+    { label: "Pedir dinheiro a conta iMali" },
+  ],
+  bands: ["100 a 1.000", "1.001 a 2.000", "2.001 a 5.000", "5.001 a 10.000", "10.001 a 15.000", "15.001 a 20.000", "20.001 a 25.000"],
+  mpesa: ["15,51", "25,93", "46,73", "88,37", "109,18", "130,00", "161,22"],
+  emolaMkesh: ["31,20", "41,53", "46,73", "88,37", "109,18", "130,00", "161,22"],
+  nib: { range: "100 a 25.000", fee: "114,29" },
+};

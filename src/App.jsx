@@ -1,23 +1,22 @@
 import { useRef } from "react";
+import { Route, Routes, useLocation } from "react-router";
 import { gsap, NO_REDUCED_MOTION, ScrollTrigger, useGSAP } from "./lib/gsap";
 import useLenis from "./hooks/useLenis";
 import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import Marquee from "./components/Marquee";
-import Steps from "./components/Steps";
-import Features from "./components/Features";
-import Accounts from "./components/Accounts";
-import Cards from "./components/Cards";
-import UseCases from "./components/UseCases";
-import Merchants from "./components/Merchants";
-import Faq from "./components/Faq";
 import Footer from "./components/Footer";
+import ScrollManager from "./components/ScrollManager";
+import Home from "./pages/Home";
+import Business from "./pages/Business";
+import Tarifario from "./pages/Tarifario";
+import Contactos from "./pages/Contactos";
 
 export default function App() {
   const root = useRef(null);
+  const { pathname } = useLocation();
   useLenis();
 
   // Revelação ao scroll: tudo o que tem [data-reveal] entra em lote.
+  // Refeita a cada página (dependência pathname), porque os elementos mudam com a rota.
   // Com prefers-reduced-motion, nada é escondido nem animado (ver gsap-core: matchMedia).
   useGSAP(
     () => {
@@ -32,30 +31,27 @@ export default function App() {
         });
       });
     },
-    { scope: root },
+    { scope: root, dependencies: [pathname], revertOnUpdate: true },
   );
 
   return (
     <div ref={root}>
       <a
-        href="#como-funciona"
+        href="#conteudo"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2"
       >
         Saltar para o conteúdo
       </a>
+      <ScrollManager />
       <Navbar />
-      <main>
-        <Hero />
-        <Marquee />
-        <Steps />
-        <Features />
-        {/* Secção "A diferença salta aos olhos" ocultada por agora: reactivar com
-            <Comparison /> (src/components/Comparison.jsx) e a entrada "Comparação" em nav (content.js). */}
-        <Accounts />
-        <Cards />
-        <UseCases />
-        <Merchants />
-        <Faq />
+      <main id="conteudo">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/business" element={<Business />} />
+          <Route path="/tarifario" element={<Tarifario />} />
+          <Route path="/contactos" element={<Contactos />} />
+          <Route path="*" element={<Home />} />
+        </Routes>
       </main>
       <Footer />
     </div>
