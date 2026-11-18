@@ -47,7 +47,7 @@ function FaqItem({ item, index, isOpen, onToggle }) {
 }
 
 export default function Faq() {
-  const [open, setOpen] = useState(0);
+  const [open, setOpen] = useState(-1);
   const toggle = (index) => setOpen((current) => (current === index ? -1 : index));
 
   // Duas colunas independentes (4 + 4): abrir uma pergunta não estica a linha da outra coluna.
