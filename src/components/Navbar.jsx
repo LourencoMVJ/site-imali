@@ -1,17 +1,44 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import { Link, NavLink, useLocation } from "react-router";
 import { links, nav } from "../data/content";
-import { scrollToHash } from "../lib/lenis";
+import { scrollToHash, scrollToTop } from "../lib/lenis";
+
+// Rotas de página usam NavLink (estado activo); âncoras da home usam Link simples.
+function NavItem({ item, go, className }) {
+  const isPage = !item.to.includes("#");
+  if (!isPage) {
+    return (
+      <Link to={item.to} onClick={(e) => go(e, item.to)} className={className}>
+        {item.label}
+      </Link>
+    );
+  }
+  return (
+    <NavLink to={item.to} onClick={(e) => go(e, item.to)} className={({ isActive }) => `${className} ${isActive ? "bg-white/10 !text-white" : ""}`}>
+      {item.label}
+    </NavLink>
+  );
+}
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
 
-  const go = (event, href) => {
-    event.preventDefault();
+  const { pathname } = useLocation();
+
+  // Âncoras ("/#faq"): se já estamos na home, só desliza; caso contrário o router muda de página
+  // e o ScrollManager faz o scroll depois. Rotas normais seguem o comportamento do Link.
+  const go = (event, to) => {
     setOpen(false);
-    scrollToHash(href);
+    const hash = to.includes("#") ? to.slice(to.indexOf("#")) : "";
+    if (pathname === "/" && (hash || to === "/")) {
+      event.preventDefault();
+      if (hash) scrollToHash(hash);
+      else scrollToTop();
+    }
   };
+
 
   return (
     <header className="fixed left-1/2 top-4 z-50 w-[calc(100%-32px)] max-w-[1080px] -translate-x-1/2">
@@ -19,25 +46,14 @@ export default function Navbar() {
         aria-label="Principal"
         className="flex items-center justify-between rounded-full bg-ink/95 py-2 pl-2 pr-2 text-white shadow-[0_18px_40px_-12px_rgba(0,0,0,0.5)] backdrop-blur"
       >
-        <a
-          href="#topo"
-          onClick={(e) => go(e, "#topo")}
-          className="rounded-full px-4 py-1.5"
-          aria-label="iMali, ir para o topo"
-        >
+        <Link to="/" onClick={(e) => go(e, "/")} className="rounded-full px-4 py-1.5" aria-label="iMali, página inicial">
           <img src="/imali/logo-white.png" alt="iMali" width="96" height="32" className="h-8 w-auto" />
-        </a>
+        </Link>
 
         <ul className="hidden items-center gap-1 lg:flex">
           {nav.map((item) => (
-            <li key={item.href}>
-              <a
-                href={item.href}
-                onClick={(e) => go(e, item.href)}
-                className="rounded-full px-3.5 py-2 text-[13px] font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white"
-              >
-                {item.label}
-              </a>
+            <li key={item.to}>
+              <NavItem item={item} go={go} className="rounded-full px-3 py-2 text-[13px] font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white xl:px-3.5" />
             </li>
           ))}
         </ul>
@@ -76,14 +92,8 @@ export default function Navbar() {
           >
             <ul className="grid gap-1">
               {nav.map((item) => (
-                <li key={item.href}>
-                  <a
-                    href={item.href}
-                    onClick={(e) => go(e, item.href)}
-                    className="block rounded-2xl px-4 py-3 text-sm font-medium hover:bg-white/10"
-                  >
-                    {item.label}
-                  </a>
+                <li key={item.to}>
+                  <NavItem item={item} go={go} className="block rounded-2xl px-4 py-3 text-sm font-medium hover:bg-white/10" />
                 </li>
               ))}
               <li>

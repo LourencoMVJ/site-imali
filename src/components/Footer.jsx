@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { links, nav } from "../data/content";
 import { StoreButtons } from "./ui";
 
@@ -12,16 +13,16 @@ export default function Footer() {
   return (
     <footer id="contacto" className="px-3 pb-3 md:px-6 md:pb-6">
       <div className="px-1 md:px-2">
-        <div className="relative mx-auto max-w-[1080px] overflow-hidden rounded-[28px] bg-gradient-to-br from-brand-700 via-brand-600 to-brand-500 px-6 py-14 text-center md:rounded-[36px] md:py-20">
+        <div className="relative mx-auto max-w-[1080px] overflow-hidden rounded-[28px] bg-gradient-to-br from-brand-700 via-brand-600 to-brand-500 px-6 py-9 text-center md:rounded-[36px] md:py-12">
           <div aria-hidden="true" className="logo-mark pointer-events-none absolute -right-28 -top-16 h-[300px] w-[507px] bg-white/[0.08] md:top-10 md:h-[380px] md:w-[643px]" />
-          <div className="relative mx-auto max-w-2xl" data-reveal>
-            <h2 className="font-display text-4xl font-medium leading-[1.05] tracking-tight text-white md:text-6xl">
+          <div className="relative mx-auto max-w-4xl" data-reveal>
+            <h2 className="font-display text-3xl font-medium leading-[1.05] tracking-tight text-white md:text-5xl">
               Baixa a app e torna-te diferente.
             </h2>
-            <p className="mx-auto mt-4 max-w-lg text-lg text-white/85">
+            <p className="mx-auto mt-3 max-w-lg text-base text-white/85 md:text-lg">
               Cria a tua conta digital iMali em poucos minutos.
             </p>
-            <div className="mt-8 flex justify-center">
+            <div className="mt-6 flex justify-center">
               <StoreButtons tone="light" />
             </div>
           </div>
@@ -42,8 +43,8 @@ export default function Footer() {
             <p className="text-xs font-semibold uppercase tracking-widest text-white/50">Navegação</p>
             <ul className="mt-4 grid gap-2 text-sm">
               {nav.map((item) => (
-                <li key={item.href}>
-                  <a href={item.href} className="text-white/80 hover:text-brand-400">{item.label}</a>
+                <li key={item.to}>
+                  <Link to={item.to} className="text-white/80 hover:text-brand-400">{item.label}</Link>
                 </li>
               ))}
             </ul>

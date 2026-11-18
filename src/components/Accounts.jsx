@@ -1,4 +1,5 @@
-import { Building2, Check, Code2, UserRound } from "lucide-react";
+import { BadgeCheck, Building2, Code2, UserRound } from "lucide-react";
+import { Link } from "react-router";
 import { accounts } from "../data/content";
 import { scrollToHash } from "../lib/lenis";
 
@@ -18,26 +19,22 @@ function AccountCard({ account }) {
           : "bg-white/[0.05] ring-1 ring-white/10"
       }`}
     >
-      <span className="grid size-12 place-items-center rounded-2xl bg-brand-500 text-ink">
-        <Icon size={22} aria-hidden="true" />
-      </span>
-
-      <h3 className="mt-6 font-display text-2xl font-medium tracking-tight text-white">{account.name}</h3>
+      <h3 className="font-display text-2xl font-medium tracking-tight text-white">{account.name}</h3>
       <p className="mt-2 text-[15px] leading-relaxed text-white/70">{account.text}</p>
 
       <ul className="mt-5 grid gap-2.5 xl:mt-6 xl:gap-3">
         {account.points.map((point) => (
           <li key={point} className="flex gap-3 text-[15px] leading-snug text-white/90">
-            <Check size={18} className="mt-0.5 shrink-0 text-brand-400" aria-hidden="true" />
+            <BadgeCheck size={20} strokeWidth={2} className="mt-px shrink-0 fill-white/10 text-white/60" aria-hidden="true" />
             {point}
           </li>
         ))}
       </ul>
 
       {account.highlight && (
-        <div className="mt-5 flex gap-4 rounded-2xl bg-brand-500/15 p-4 ring-1 ring-brand-400/30">
-          <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-400 text-ink">
-            <Highlight size={20} aria-hidden="true" />
+        <div className="mt-4 flex gap-3 rounded-2xl bg-brand-500/5 px-4 py-3 ring-1 ring-brand-400/20">
+          <span className="grid size-8 shrink-0 place-items-center text-brand-400/50">
+            <Highlight size={25}aria-hidden="true" />
           </span>
           <div>
             <p className="font-display text-lg font-semibold text-white">{account.highlight.title}</p>
@@ -46,16 +43,25 @@ function AccountCard({ account }) {
         </div>
       )}
 
-      <a
-        href={account.href}
-        onClick={(event) => {
-          event.preventDefault();
-          scrollToHash(account.href);
-        }}
-        className="mt-auto inline-block self-start pt-5 text-sm font-semibold xl:pt-7 text-white underline decoration-white/40 underline-offset-[6px] transition-colors hover:text-brand-400 hover:decoration-brand-400"
-      >
-        Saber mais
-      </a>
+      {account.href.startsWith("/") ? (
+        <Link
+          to={account.href}
+          className="mt-auto inline-block self-start pt-5 text-sm font-semibold xl:pt-7 text-white underline decoration-white/40 underline-offset-[6px] transition-colors hover:text-brand-400 hover:decoration-brand-400"
+        >
+          Saber mais
+        </Link>
+      ) : (
+        <a
+          href={account.href}
+          onClick={(event) => {
+            event.preventDefault();
+            scrollToHash(account.href);
+          }}
+          className="mt-auto inline-block self-start pt-5 text-sm font-semibold xl:pt-7 text-white underline decoration-white/40 underline-offset-[6px] transition-colors hover:text-brand-400 hover:decoration-brand-400"
+        >
+          Saber mais
+        </a>
+      )}
 
       <Icon
         aria-hidden="true"
