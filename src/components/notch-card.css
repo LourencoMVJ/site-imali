@@ -1,0 +1,70 @@
+/* Cartão com silhueta própria (desenhada em SVG) e círculo numerado que encaixa no recorte do canto.
+   Baseado no exemplo "Custom Shape Card": o corpo do cartão ocupa 90% da largura e o círculo sai um pouco para fora. */
+.notch-wrap {
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.72);
+  --hover-scale: 1.1;
+}
+
+.notch-card {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 300px;
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+.notch-shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 16px 18px rgba(0, 0, 0, 0.32)) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.25));
+}
+
+.notch-content {
+  position: absolute;
+  top: 9%;
+  left: 8%;
+  width: 80%;
+  color: var(--text-primary);
+}
+.notch-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(16px, 8.4cqw, 24px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.notch-text {
+  margin: 0;
+  font-size: clamp(12px, 5.9cqw, 14.5px);
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.notch-badge {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #b6ee55 0%, #78c20f 55%, #4f8a05 100%);
+  color: #0c0e0c;
+  font-family: var(--font-display);
+  font-size: clamp(18px, 10.5cqw, 34px);
+  font-weight: 700;
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.55), inset 0 -4px 8px rgba(0, 0, 0, 0.25), 0 6px 12px rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s ease;
+}
+.notch-wrap:hover .notch-badge {
+  transform: scale(var(--hover-scale));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notch-badge { transition: none; }
+}

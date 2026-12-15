@@ -19,6 +19,8 @@ export default function PageHero({ eyebrow, title, highlight, text, children }) 
         )}
         {children && <div data-reveal className="mt-8">{children}</div>}
       </div>
+      {/* Sombreado de transição para a secção seguinte */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent to-ink/[0.07] md:h-28" />
     </section>
   );
 }

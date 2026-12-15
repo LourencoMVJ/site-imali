@@ -82,7 +82,7 @@ export const accounts = [
     icon: "Building2",
     name: "Conta Business",
     text: "Para o teu negócio: recebe pagamentos de forma simples e segura.",
-    points: ["QR estático, dinâmico ou pagamentos remotos", "Dinheiro imediatamente disponível", "Gestão das operações em tempo real"],
+    points: ["QR code, carteiras móveis ou pay by link", "Dinheiro imediatamente disponível", "Gestão das operações em tempo real"],
     highlight: {
       icon: "Code2",
       title: "API Gateway de pagamentos",
@@ -186,9 +186,9 @@ export const faq = [
 
 // ——— Página iMali Business (factos de imali.co.mz/comerciantes e /adesao) ———
 export const businessModes = [
-  { title: "QR estático", text: "Um código fixo no teu estabelecimento, que o cliente lê para pagar." },
-  { title: "QR dinâmico", text: "Um código gerado para cada venda, com o valor a pagar." },
-  { title: "Pagamentos remotos", text: "Recebe pagamentos sem o cliente estar presente na loja." },
+  { title: "QR code", text: "O cliente lê o código do teu negócio e paga com a conta iMali." },
+  { title: "Carteiras móveis", text: "Recebe também pagamentos feitos a partir de carteiras móveis." },
+  { title: "Pay by link", text: "Envia um link de pagamento e recebe sem o cliente estar presente na loja." },
 ];
 
 export const businessAdvantages = [
