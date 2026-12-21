@@ -30,8 +30,8 @@ export default function Footer() {
       </div>
 
       <div className="mt-3 rounded-[28px] bg-charcoal px-6 py-12 text-white md:rounded-[36px] md:px-12">
-        <div className="mx-auto grid max-w-[1080px] gap-10 md:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
-          <div>
+        <div className="mx-auto grid max-w-[1080px] grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1.3fr_1fr_1fr_1.2fr] md:gap-10">
+          <div className="col-span-2 md:col-span-1">
             <img src="/imali/logo-white.png" alt="iMali" width="120" height="40" className="h-10 w-auto" />
             <p className="mt-4 max-w-xs text-sm text-white/65">
               Serviço financeiro regulado pelo Banco de Moçambique. Operado pela Paytek Tecnologias e Serviços de
@@ -39,7 +39,7 @@ export default function Footer() {
             </p>
           </div>
 
-          <nav aria-label="Rodapé">
+          <nav aria-label="Rodapé" className="hidden md:block">
             <p className="text-xs font-semibold uppercase tracking-widest text-white/50">Navegação</p>
             <ul className="mt-4 grid gap-2 text-sm">
               {nav.map((item) => (
