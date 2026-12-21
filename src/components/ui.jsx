@@ -1,4 +1,3 @@
-import { ArrowUpRight } from "lucide-react";
 import { links } from "../data/content";
 
 export function SectionHeader({ title, highlight, text, tone = "dark", center = true }) {
@@ -55,12 +54,12 @@ export function StoreButtons({ tone = "dark" }) {
   return (
     <div className="flex flex-wrap items-center justify-center gap-3 md:justify-start">
       <a href={links.playStore} target="_blank" rel="noopener noreferrer" className={`${base} ${primary}`}>
-        <GooglePlayLogo className="size-5 md:hidden" />
-        Google Play <ArrowUpRight size={16} aria-hidden="true" className="hidden md:block" />
+        <GooglePlayLogo className="size-5" />
+        Google Play
       </a>
       <a href={links.appStore} target="_blank" rel="noopener noreferrer" className={`${base} ${secondary}`}>
-        <AppleLogo className="size-5 md:hidden" />
-        App Store <ArrowUpRight size={16} aria-hidden="true" className="hidden md:block" />
+        <AppleLogo className="size-5" />
+        App Store
       </a>
     </div>
   );
