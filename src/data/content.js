@@ -213,6 +213,14 @@ export const merchantDocs = [
   "Certidão do registo comercial",
 ];
 
+// Vantagens de receber de várias formas com um gateway (factos do iMali Way, imaliway.co.mz).
+export const apiPoints = [
+  { title: "Clientes de todos os perfis", text: "Carteiras móveis (M-Pesa, e-Mola, mKesh) e cartões: aceitas clientes com e sem conta bancária." },
+  { title: "Uma só integração", text: "Uma única API reúne os principais métodos de pagamento nacionais, em vez de ligares um a um." },
+  { title: "Cobras sem programar", text: "Envia um link de pagamento ou usa um QR code, sem desenvolvimento técnico. Ideal para redes sociais e vendas presenciais." },
+  { title: "Pagamentos em tempo real", text: "Os pagamentos chegam em tempo real à tua conta iMali." },
+];
+
 export const apiModes = [
   "A Paytek gera o QR code iMali que apresentas ao cliente final.",
   "Geras o teu próprio QR code e informas a Paytek do identificador, da loja iMali e do valor.",

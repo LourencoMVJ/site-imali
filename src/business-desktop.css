@@ -1,0 +1,21 @@
+/* Business, desktop/tablet (>=768px): a mesma arte dos cartões "Como recebes os pagamentos" que já existe em mobile.
+   O QR e o cartão alto mantêm as imagens originais; aqui só entram as que vieram do laboratório. */
+@media (min-width: 768px) {
+  .business-art[data-on][data-art^="paylink"],
+  .business-art[data-on][data-art^="advantage"],
+  .business-art[data-on][data-art^="carteiras"] {
+    display: block;
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    top: auto;
+    z-index: -1;
+    object-fit: contain;
+    opacity: 0.9;
+    pointer-events: none;
+    user-select: none;
+    filter: drop-shadow(0 14px 18px rgba(12, 14, 12, 0.22));
+  }
+  .business-art[data-on][data-art="paylink"] { width: 38%; height: 46%; }
+  .business-art[data-on][data-art="advantage"] { width: 40%; height: 38%; }
+}
