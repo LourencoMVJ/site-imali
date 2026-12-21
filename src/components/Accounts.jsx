@@ -58,7 +58,7 @@ function AccountCard({ account }) {
   const Icon = ICONS[account.icon];
 
   return (
-    <article data-reveal className="acc-card" style={cardVars(design)}>
+    <article data-reveal data-account={account.id} className="acc-card" style={cardVars(design)}>
       <svg aria-hidden="true" className="acc-stroke" viewBox="0 0 800 500" preserveAspectRatio="none">
         <path d={STROKE_PATHS[design.stroke.path]} />
       </svg>
@@ -88,6 +88,12 @@ function AccountCard({ account }) {
   );
 }
 
+// "Escolhe a conta que" + "te serve": no mobile o fim do título passa para outra linha.
+const TITLE_TAIL = "te serve";
+const titleParts = section.title.endsWith(TITLE_TAIL)
+  ? [section.title.slice(0, -TITLE_TAIL.length).trimEnd(), TITLE_TAIL]
+  : [section.title, ""];
+
 export default function Accounts() {
   const sectionVars = {
     "--acc-bg": section.bg,
@@ -108,7 +114,14 @@ export default function Accounts() {
       <div className="acc-inner">
         <div data-reveal className="mx-auto max-w-2xl text-center">
           <h2 className="font-display text-4xl font-medium leading-[1.05] tracking-tight text-[color:var(--acc-heading)] md:text-5xl">
-            {section.title}
+            {titleParts[0]}
+            {titleParts[1] && (
+              <>
+                {" "}
+                <br className="md:hidden" />
+                {titleParts[1]}
+              </>
+            )}
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[color:var(--acc-muted)] md:text-lg">{section.subtitle}</p>
         </div>

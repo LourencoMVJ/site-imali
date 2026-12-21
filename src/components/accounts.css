@@ -66,11 +66,11 @@
 
 /* Cartão */
 .acc-card {
-  --acc-cardh: 380px;
-  --acc-content-w: 70%;
+  --acc-cardh: 350px;
+  --acc-content-w: 76%;
   --acc-pad: 23px;
-  --acc-title: 23px;
-  --acc-body: 13px;
+  --acc-title: 24px;
+  --acc-body: 14px;
   position: relative;
   isolation: isolate;
   height: var(--acc-cardh);
@@ -270,3 +270,24 @@
   .acc-cta { transition: none; }
 }
 
+/* Mobile: igual à pré-visualização (fotografia maior e mais nítida, lista e botão mais compactos). */
+@media (max-width: 767px) {
+  .acc-section { padding: 54px 16px; }
+  .acc-photo {
+    inset: auto -5% -4% auto;
+    width: 75%;
+    opacity: 0.82;
+    object-position: right bottom;
+    transform: none;
+  }
+  /* Conta Business: fotografia 7% maior e mais à direita. */
+  .acc-card[data-account="business"] .acc-photo {
+    width: calc(75% * 1.07);
+    right: -11%;
+  }
+  .acc-benefits { gap: 9px; margin: 0 0 13px; }
+  .acc-benefits li { font-size: 13px; line-height: 1.4; }
+  .acc-check { width: auto; height: auto; margin-top: 0; border: 0; }
+  .acc-check svg { width: 14px; height: 14px; stroke-width: 3.5; }
+  .acc-cta, .acc-cta:hover { transform: none; padding: 10px 17px; gap: 6px; }
+}
