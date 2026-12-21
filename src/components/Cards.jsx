@@ -6,7 +6,11 @@ import { gsap, useGSAP } from "../lib/gsap";
 import { SectionHeader } from "./ui";
 
 const COUNT = cardVariants.length;
-const AUTOPLAY_MS = 5500;
+const AUTOPLAY_MS = 4500;
+const AUTOPLAY_MS_MOBILE = 3000; // mobile: roda de 3 em 3 segundos
+const MOVE_SECONDS = 0.9;
+const MOVE_SECONDS_MOBILE = 0.55; // mobile: transição mais rápida
+const MOBILE_QUERY = "(max-width: 767px)";
 const SIDE_SHIFT = 54; // % da largura do cartão
 const SIDE_TILT = 36; // graus
 const SIDE_SCALE = 0.74;
@@ -68,7 +72,8 @@ export default function Cards() {
   useGSAP(
     () => {
       const cards = gsap.utils.toArray("[data-card]", stage.current);
-      const duration = hasPlaced.current && !prefersReducedMotion() ? 0.9 : 0;
+      const moveSeconds = window.matchMedia(MOBILE_QUERY).matches ? MOVE_SECONDS_MOBILE : MOVE_SECONDS;
+      const duration = hasPlaced.current && !prefersReducedMotion() ? moveSeconds : 0;
       cards.forEach((card, index) => {
         const offset = offsetOf(index, active);
         const crossesBehind = Math.abs(offset - Number(card.dataset.offset ?? offset)) === 2;
@@ -85,7 +90,8 @@ export default function Cards() {
   // Rotação automática, pausada com o rato/foco por cima e com prefers-reduced-motion.
   useEffect(() => {
     if (paused || prefersReducedMotion()) return undefined;
-    const timer = setTimeout(() => go(active + 1), AUTOPLAY_MS);
+    const delay = window.matchMedia(MOBILE_QUERY).matches ? AUTOPLAY_MS_MOBILE : AUTOPLAY_MS;
+    const timer = setTimeout(() => go(active + 1), delay);
     return () => clearTimeout(timer);
   }, [active, paused]);
 
@@ -134,24 +140,29 @@ export default function Cards() {
       </svg>
 
       <div
-        className="relative mx-auto grid max-w-[1180px] items-center gap-12 lg:grid-cols-2"
+        className="relative mx-auto grid max-w-[1180px] items-center gap-8 lg:grid-cols-2 lg:gap-12"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         onFocus={() => setPaused(true)}
         onBlur={() => setPaused(false)}
       >
-        <div className="relative">
-          <SectionHeader
-            center={false}
-            title="Um cartão que"
-            highlight="te entende"
-            text="Com o cartão VISA iMali, acedes à tua conta digital em mais de 44 milhões de POS e ATM em todo o mundo, e controlas funções a partir da app."
-          />
-          <ul className="mt-8 grid gap-3" data-reveal-group>
+        {/* Mobile: título, depois os cartões em animação e, no fim, a descrição de cada cartão (o wrapper usa
+            display: contents para os filhos entrarem na grelha e poderem ser reordenados). */}
+        <div className="contents lg:relative lg:block">
+          <div className="order-1 lg:order-none">
+            <SectionHeader
+              center={false}
+              title="Um cartão que"
+              highlight="te entende"
+              text="Com o cartão VISA iMali, acedes à tua conta digital em mais de 44 milhões de POS e ATM em todo o mundo, e controlas funções a partir da app."
+            />
+          </div>
+          <ul className="order-3 grid gap-3 lg:order-none lg:mt-8" data-reveal-group>
             {cardVariants.map((variant, index) => {
               const isActive = index === active;
               return (
-                <li key={variant.name} data-reveal>
+                // Mobile: só a descrição do cartão que está no ecrã; a partir de 768px mostram-se as três.
+                <li key={variant.name} data-reveal className={isActive ? "" : "hidden md:block"}>
                   <button
                     type="button"
                     onClick={() => go(index)}
@@ -180,7 +191,7 @@ export default function Cards() {
           </ul>
         </div>
 
-        <div data-reveal className="relative px-3 sm:px-6">
+        <div data-reveal className="relative order-2 px-3 sm:px-6 lg:order-none">
           <div
             ref={stage}
             role="group"
