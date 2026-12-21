@@ -47,6 +47,8 @@ const [dinheiroImediato, ...highlightAdvantages] = businessAdvantages;
 // Lista do cartão alto: "Dinheiro imediatamente disponível" aparece em 2.º lugar.
 const tallAdvantages = [...highlightAdvantages];
 tallAdvantages.splice(1, 0, dinheiroImediato);
+// Secção "Como gere o teu iMali Business" (portais de gestão): oculta até haver imagens.
+const SHOW_PORTALS = false;
 // Portais de gestão do iMali Business (imagens a colocar; textos provisórios).
 const portals = [
   { title: "Portal de gestão 1", text: "Descrição do primeiro portal de gestão." },
@@ -162,40 +164,45 @@ export default function Business() {
         </div>
       </section>
 
-      {/* Gestão do iMali Business: adesão passo a passo. No mobile o título e a descrição ficam por cima, fora do cartão escuro. */}
-      <div className="px-4 pb-6 md:hidden">
-        <div className="mx-auto max-w-[1080px]">
-          <SectionHeader center={false} title="Como gere o teu" highlight="iMali Business" text="Gere o teu negócio nos nossos dois portais de gestão." />
-        </div>
-      </div>
-      <section className="mx-3 rounded-[28px] depth-graphite px-4 py-10 text-white md:mx-6 md:rounded-[36px] md:px-8 md:py-24">
-        <div className="mx-auto max-w-[1080px]">
-          <div className="max-md:hidden">
-            <SectionHeader center={false} tone="light" title="Como gere o teu" highlight="iMali Business" text="Gere o teu negócio nos nossos dois portais de gestão." />
+      {/* Oculta até termos as imagens dos portais: pôr SHOW_PORTALS a true para voltar a mostrar. */}
+      {SHOW_PORTALS && (
+        <>
+        {/* Gestão do iMali Business: adesão passo a passo. No mobile o título e a descrição ficam por cima, fora do cartão escuro. */}
+        <div className="px-4 pb-6 md:hidden">
+          <div className="mx-auto max-w-[1080px]">
+            <SectionHeader center={false} title="Como gere o teu" highlight="iMali Business" text="Gere o teu negócio nos nossos dois portais de gestão." />
           </div>
-          <ul className="mt-12 grid gap-5 max-md:mt-0 md:grid-cols-2 md:gap-6">
-            {portals.map((portal, index) => (
-              <li key={portal.title} data-reveal className="rounded-[28px] bg-white/[0.06] p-3 ring-1 ring-inset ring-white/10 md:p-4">
-                {/* Espaço reservado para a imagem do portal */}
-                <div
-                  className="relative grid aspect-[16/10] place-items-center overflow-hidden rounded-[20px] bg-gradient-to-br from-white/[0.12] to-white/[0.03] text-white/35 ring-1 ring-inset ring-white/10"
-                  role="img"
-                  aria-label={`Espaço reservado para a imagem do ${portal.title}`}
-                >
-                  <ImageIcon size={44} strokeWidth={1.25} aria-hidden="true" />
-                  <span className="absolute left-3 top-3 rounded-full bg-brand-500/90 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-widest text-ink">
-                    Portal {index + 1}
-                  </span>
-                </div>
-                <div className="px-2 pb-2 pt-5 md:px-3">
-                  <h3 className="font-display text-xl font-medium leading-tight tracking-tight md:text-2xl">{portal.title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-white/70">{portal.text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
         </div>
-      </section>
+        <section className="mx-3 rounded-[28px] depth-graphite px-4 py-10 text-white md:mx-6 md:rounded-[36px] md:px-8 md:py-24">
+          <div className="mx-auto max-w-[1080px]">
+            <div className="max-md:hidden">
+              <SectionHeader center={false} tone="light" title="Como gere o teu" highlight="iMali Business" text="Gere o teu negócio nos nossos dois portais de gestão." />
+            </div>
+            <ul className="mt-12 grid gap-5 max-md:mt-0 md:grid-cols-2 md:gap-6">
+              {portals.map((portal, index) => (
+                <li key={portal.title} data-reveal className="rounded-[28px] bg-white/[0.06] p-3 ring-1 ring-inset ring-white/10 md:p-4">
+                  {/* Espaço reservado para a imagem do portal */}
+                  <div
+                    className="relative grid aspect-[16/10] place-items-center overflow-hidden rounded-[20px] bg-gradient-to-br from-white/[0.12] to-white/[0.03] text-white/35 ring-1 ring-inset ring-white/10"
+                    role="img"
+                    aria-label={`Espaço reservado para a imagem do ${portal.title}`}
+                  >
+                    <ImageIcon size={44} strokeWidth={1.25} aria-hidden="true" />
+                    <span className="absolute left-3 top-3 rounded-full bg-brand-500/90 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-widest text-ink">
+                      Portal {index + 1}
+                    </span>
+                  </div>
+                  <div className="px-2 pb-2 pt-5 md:px-3">
+                    <h3 className="font-display text-xl font-medium leading-tight tracking-tight md:text-2xl">{portal.title}</h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-white/70">{portal.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+        </>
+      )}
 
       {/* Adesão à conta Business */}
       <section className="px-4 py-16 md:px-8 md:py-24">
