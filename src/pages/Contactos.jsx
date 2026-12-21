@@ -78,13 +78,16 @@ export default function Contactos() {
   return (
     <>
       <PageHero
+        compact
+        raiseGlow
+        richBackdrop
         eyebrow="Contactos"
         title="Fala"
         highlight="connosco"
         text="Liga, escreve ou visita-nos."
       />
 
-      <section className="px-4 pb-16 md:px-8 md:pb-24">
+      <section className="px-4 pb-16 pt-9 md:px-8 md:pb-24 md:pt-12">
         <div className="mx-auto max-w-[1080px]">
           <ul data-reveal className="flex flex-wrap items-center justify-center gap-3">
             {SOCIALS.map(({ label, href, icon }) => (

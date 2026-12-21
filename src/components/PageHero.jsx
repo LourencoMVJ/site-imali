@@ -1,8 +1,22 @@
 // Cabeçalho comum das páginas internas (Business, Tarifário, Contactos).
-export default function PageHero({ eyebrow, title, highlight, text, children }) {
+// raiseGlow: sobe a mancha verde do fundo. compact: hero mais baixa (menos espaço em cima e em baixo).
+// richBackdrop: fundo mais trabalhado (duas luzes verdes e a marca d'água do logótipo), usado em Contactos.
+export default function PageHero({ eyebrow, title, highlight, text, children, raiseGlow = false, compact = false, richBackdrop = false }) {
   return (
-    <section className="relative overflow-hidden px-4 pb-12 pt-32 md:px-8 md:pb-16 md:pt-40">
-      <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 size-[560px] rounded-full bg-brand-400/25 blur-3xl" />
+    <section className={`relative overflow-hidden px-4 md:px-8 ${compact ? "pb-5 pt-28 md:pb-8 md:pt-36" : "pb-12 pt-32 md:pb-16 md:pt-40"}`}>
+      <div aria-hidden="true" className={`pointer-events-none absolute -right-40 size-[560px] rounded-full bg-brand-400/25 blur-3xl ${raiseGlow ? "-top-64" : "-top-40"}`} />
+      {richBackdrop && (
+        <>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_75%_at_88%_0%,rgba(155,220,47,0.30),transparent_70%),radial-gradient(ellipse_65%_60%_at_0%_100%,rgba(96,168,2,0.16),transparent_72%)]"
+          />
+          <div
+            aria-hidden="true"
+            className="logo-mark pointer-events-none absolute -right-28 top-14 h-[240px] w-[406px] bg-brand-600/[0.10] md:-right-10 md:top-16 md:h-[340px] md:w-[575px]"
+          />
+        </>
+      )}
       <div className="relative mx-auto max-w-[1080px]">
         {eyebrow && (
           <p data-reveal className="text-xs font-semibold uppercase tracking-widest text-brand-700">

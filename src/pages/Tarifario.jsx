@@ -10,18 +10,21 @@ export default function Tarifario() {
   return (
     <>
       <PageHero
+        compact
+        raiseGlow
+        richBackdrop
         eyebrow="Tarifário"
-        title="Quanto custa"
-        highlight="cada operação"
+        title="Quanto custa cada"
+        highlight="operação"
         text="Dentro da app não pagas nada. Só há tarifa quando envias dinheiro para fora do iMali."
       />
 
-      <section className="px-4 pb-16 md:px-8 md:pb-24">
+      <section className="px-4 pb-16 pt-9 md:px-8 md:pb-24 md:pt-12">
         <div className="mx-auto max-w-[820px]">
           <div data-reveal className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <h2 className="font-display text-2xl font-medium tracking-tight text-ink md:text-3xl">Tarifário de operações</h2>
-              <p className="mt-1 text-sm text-charcoal/70">Versão 1.7 · Maio 2024</p>
+              <p className="mt-1 text-sm text-charcoal/70">Versão 1.7 · Dezembro 2026</p>
             </div>
             <div className="flex flex-wrap gap-3">
               <a href={PDF} target="_blank" rel="noopener noreferrer" className={`${BTN} bg-white text-ink ring-1 ring-ink/15 hover:ring-ink/40`}>
