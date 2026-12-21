@@ -1,0 +1,19 @@
+{
+  "device": "iPhone 14",
+  "landscape": false,
+  "route": "/",
+  "zoom": "0.75",
+  "compare": false,
+  "notch": false,
+  "vals": {
+    "fontScale": 85,
+    "lineH": 1.4,
+    "h1": 40
+  },
+  "toggles": {},
+  "custom": "",
+  "audit": {
+    "touch": false,
+    "overflow": false
+  }
+}

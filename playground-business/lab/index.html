@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>iMali — Laboratório Business</title>
+<style>
+:root{--app:#090e0f;--panel:#0f1717;--line:#263432;--white:#f4f9f6;--muted:#91a3a0;--accent:#9ee527;--font:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font:13px/1.4 var(--font);background:var(--app);color:var(--white)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#app{height:100vh;display:flex;flex-direction:column}
+header{min-height:56px;flex:none;display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:8px 18px;border-bottom:1px solid var(--line);background:#0d1514}
+.brand{display:flex;align-items:center;gap:10px;font-weight:750;margin-right:8px}
+.mark{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:900;color:#0c1508;background:linear-gradient(130deg,#b3fc43,#77aa19)}
+.sp{flex:1}
+.btn,select.btn{height:32px;padding:0 12px;border:1px solid #30403b;border-radius:8px;background:#162220;font-weight:600;font-size:12px;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{background:#21352e;border-color:#527c45}
+.btn.on{background:#25392c;border-color:#3e5e41;color:#b9f487}
+.btn.green{background:var(--accent);border-color:var(--accent);color:#102009}
+.btn.green:hover{background:#b9f251}
+.badge{font-size:11px;border-radius:999px;padding:4px 10px;color:#fff;border:1px solid #4f8a3a;background:#27431f}
+.badge.off{color:#fb7185;border-color:#6a3e40;background:#3a1f22}
+.badge.soft{color:#b9f487;border-color:#3e5e41;background:#1c2d20}
+main{flex:1;display:flex;min-height:0}
+aside{width:360px;flex:none;border-right:1px solid var(--line);background:var(--panel);overflow:auto}
+.group{padding:14px 16px;border-bottom:1px solid var(--line)}
+.group h3{margin:0 0 10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:7px 10px;border:1px solid #30403b;border-radius:8px;background:transparent;font-size:12px;font-weight:600;color:var(--muted)}
+.chip.on{background:#25392c;border-color:#3e5e41;color:#b9f487}
+.row{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;margin-bottom:10px}
+.row label{font-size:12px}
+.row output{font-variant-numeric:tabular-nums;color:var(--accent);font-size:12px;min-width:50px;text-align:right}
+.row input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.chk{display:flex;gap:8px;align-items:center;margin-bottom:8px;font-size:12px;cursor:pointer}
+.chk input{accent-color:var(--accent)}
+.seg{display:flex;gap:4px;margin-bottom:10px}
+.seg button{flex:1;padding:7px 4px;border:1px solid #30403b;border-radius:7px;background:transparent;font-size:12px;font-weight:600;color:var(--muted)}
+.seg button.on{background:#25392c;border-color:#3e5e41;color:#b9f487}
+.anchor{display:grid;grid-template-columns:repeat(3,34px);gap:4px;margin-bottom:12px}
+.anchor button{height:34px;border:1px solid #30403b;border-radius:7px;background:#0a1110;position:relative}
+.anchor button.on{background:#25392c;border-color:#7fb069}
+.anchor button::after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:#5f726d;top:50%;left:50%;margin:-4px 0 0 -4px}
+.anchor button.on::after{background:var(--accent)}
+.thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-height:210px;overflow:auto;margin-bottom:10px;padding:2px}
+.thumbs button{aspect-ratio:1;border:1px solid #30403b;border-radius:8px;background:#fff center/contain no-repeat;padding:0;position:relative}
+.thumbs button.on{outline:2px solid var(--accent);outline-offset:1px}
+.thumbs button.none{background:#0a1110;color:var(--muted);font-size:11px}
+.order{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid var(--line);font-size:12px}
+.order span{flex:1}
+.order .btn{height:26px;min-width:26px;padding:0 6px}
+.stage{flex:1;min-width:0;overflow:auto;display:flex;align-items:flex-start;justify-content:center;padding:28px;background:radial-gradient(circle at 50% 0,#13201d,#090e0f 70%)}
+.dev{position:relative;flex:none}
+.dev-cap{text-align:center;font-size:11px;color:var(--muted);margin-bottom:6px}
+.bezel{border-radius:46px;background:#000;padding:12px;box-shadow:0 0 0 2px #2a3330,0 30px 70px #000a;transform-origin:top left}
+.bezel iframe{display:block;border:0;border-radius:34px;background:#fff}
+.hint{font-size:12px;color:var(--muted);margin:0 0 10px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1f3a22;border:1px solid #3e6a3f;padding:9px 16px;border-radius:9px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.show{opacity:1}.toast.err{background:#3a1f22;border-color:#6a3e40}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand"><span class="mark">i</span><span>Laboratório Business</span></div>
+    <select id="device" class="btn" aria-label="Dispositivo"></select>
+    <select id="zoom" class="btn" aria-label="Zoom"><option value="fit">Ajustar</option><option value="1">100%</option><option value="0.75">75%</option><option value="0.5">50%</option></select>
+    <button id="goto" class="btn">Ir para os cartões</button>
+    <span class="badge" id="liveBadge" title="O que mexes aqui aparece de imediato em qualquer ecrã com o site aberto (porta 5173).">● Ao vivo</span>
+    <span class="badge soft" title="Tudo aqui só se aplica abaixo de 768px. O desktop não muda.">Só mobile &lt;768px</span>
+    <div class="sp"></div>
+    <button id="reload" class="btn">Recarregar</button>
+    <button id="copy" class="btn">Copiar CSS</button>
+    <button id="reset" class="btn" title="Volta ao que estava quando abriste (guardado no projeto)">Repor</button>
+    <button id="save" class="btn green">Guardar no projeto</button>
+  </header>
+  <main>
+    <aside id="panel"></aside>
+    <section class="stage" id="stage"></section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const DEVICES = { "iPhone SE": [375, 667], "iPhone 14": [390, 844], "iPhone 15 Pro Max": [430, 932], "Pixel 7": [412, 915], "Galaxy S23": [360, 780], "Galaxy Fold (fechado)": [280, 653] };
+const CARDS = [
+  { id: "qr", name: "QR code" },
+  { id: "carteiras", name: "Carteiras móveis" },
+  { id: "paylink", name: "Pay by link" },
+  { id: "advantage", name: "Entidade e Referência" },
+  { id: "tall", name: "Vantagens (cartão alto)" },
+];
+const SMALL_IDS = ["qr", "carteiras", "paylink", "advantage"];
+const ANCHORS = ["tl", "tc", "tr", "ml", "mc", "mr", "bl", "bc", "br"];
+const BEZEL = 12;
+const STORE_KEY = "imali-business-lab-v3";
+const SLOTS = 3; // imagens por cartão pequeno
+const slotIds = (card) => (card === "tall" ? ["tall"] : Array.from({ length: SLOTS }, (_, i) => (i ? `${card}-${i + 1}` : card)));
+const ALL_IDS = CARDS.flatMap((c) => slotIds(c.id));
+const artId = () => slotIds(state.selected)[Math.min(state.slot, slotIds(state.selected).length - 1)];
+
+const baseArt = { src: "", anchor: "br", x: 12, y: 12, w: 62, h: 58, fit: "contain", rot: 0, scale: 1, flip: false, opacity: 90, blur: 0, shadow: true, layer: "behind" };
+const defaults = () => ({
+  device: "iPhone 14", zoom: "fit", selected: "qr",
+  slot: 0,
+  text: {
+    ...Object.fromEntries(SMALL_IDS.map((id) => [id, { title: "", text: "", tsize: 18, dsize: 13, justify: false }])),
+    carteiras: { title: "", text: "Recebe também pagamentos via carteiras móveis.", tsize: 18, dsize: 13, justify: true },
+    advantage: { title: "Entidade e Referência", text: "O cliente paga com ENTIDADE e REFERÊNCIA, por serviço bancário ou carteira móvel.", tsize: 18, dsize: 13, justify: false },
+  },
+  logos: { mt: 12, block: 44, img: 32, rx: 16, ry: 20, z: 14, spread: "between", gap: 12 },
+  art: {
+    ...Object.fromEntries(CARDS.filter((c) => c.id !== "tall").flatMap((c) => slotIds(c.id).map((id, i) => [id, { ...baseArt, ...(i === 1 ? { anchor: "bl", x: -4 } : i === 2 ? { anchor: "tr", x: 4, y: -4 } : {}) }]))),
+    qr: { ...baseArt, src: "/imali/qr-code-3d.webp" },
+    tall: { ...baseArt, src: "/imali/vantagens-crescimento.webp", anchor: "mc", x: 0, y: 0, w: 100, h: 100, scale: 1.1, shadow: false },
+  },
+  layout: { cols: 2, gap: 12, minH: 170, tallPos: "bottom", order: ["qr", "carteiras", "paylink", "advantage"] },
+});
+
+const $ = (s) => document.querySelector(s);
+const toast = (msg, err) => { const t = $("#toast"); t.textContent = msg; t.className = "toast show" + (err ? " err" : ""); clearTimeout(toast.t); toast.t = setTimeout(() => (t.className = "toast"), 2800); };
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+let state = defaults();
+try { const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null"); if (saved) state = merge(defaults(), saved); } catch {}
+function merge(base, extra) {
+  const out = { ...base, ...extra, art: { ...base.art }, layout: { ...base.layout, ...(extra.layout || {}) }, logos: { ...base.logos, ...(extra.logos || {}) }, text: { ...base.text } };
+  for (const id of Object.keys(base.text)) out.text[id] = { ...base.text[id], ...((extra.text || {})[id] || {}) };
+  for (const id of Object.keys(base.art)) out.art[id] = { ...base.art[id], ...((extra.art || {})[id] || {}) };
+  return out;
+}
+const persist = () => localStorage.setItem(STORE_KEY, JSON.stringify(state));
+let images = [];
+
+// ---------- CSS gerado ----------
+function artRule(id, a) {
+  const v = a.anchor[0], h = a.anchor[1];
+  const horiz = { l: "left:0;right:auto", c: "left:50%;right:auto", r: "right:0;left:auto" }[h];
+  const vert = { t: "top:0;bottom:auto", m: "top:50%;bottom:auto", b: "bottom:0;top:auto" }[v];
+  const tx = h === "c" ? "-50%" : "0", ty = v === "m" ? "-50%" : "0";
+  const filters = [a.blur ? `blur(${a.blur}px)` : "", a.shadow ? "drop-shadow(0 12px 16px rgba(12,14,12,0.2))" : ""].filter(Boolean).join(" ") || "none";
+  const transform = `translate(${tx},${ty}) translate(${a.x}px,${a.y}px) rotate(${a.rot}deg) scale(${a.scale})${a.flip ? " scaleX(-1)" : ""}`;
+  return `  .business-art[data-art="${id}"] { ${horiz}; ${vert}; width:${a.w}%; height:${a.h}%; object-fit:${a.fit}; z-index:${a.layer === "front" ? 2 : -1}; opacity:${a.opacity / 100}; filter:${filters}; transform:${transform}; }`;
+}
+function buildCss() {
+  const L = state.layout;
+  const lines = [
+    "/* Business, só mobile (<768px): arte e disposição dos cartões. Gerido pelo laboratório do Business",
+    "   (npm run playground:business). Fora do mobile nada daqui se aplica. */",
+    ".business-art { display: none; }",
+    "@media (max-width: 767px) {",
+    "  .business-art[data-on] { display: block; position: absolute; pointer-events: none; user-select: none; }",
+    ...ALL_IDS.filter((id) => state.art[id].src).map((id) => artRule(id, state.art[id])),
+    `  ul[data-bgrid] { grid-template-columns: repeat(${L.cols}, minmax(0, 1fr)); gap: ${L.gap}px; }`,
+    `  ul[data-bgrid] > li[data-bcard="tall"] { grid-column: 1 / -1; order: ${L.tallPos === "top" ? -1 : 99}; }`,
+    `  ul[data-bgrid] > li[data-bcard]:not([data-bcard="tall"]) > .tilt-card { min-height: ${L.minH}px; }`,
+    ...SMALL_IDS.flatMap((id) => {
+      const t = state.text[id], li = `ul[data-bgrid] > li[data-bcard="${id}"]`;
+      return [`  ${li} h3 { font-size: ${t.tsize}px; }`, `  ${li} p[data-bdesc] { font-size: ${t.dsize}px; text-align: ${t.justify ? "justify" : "left"}; }`];
+    }),
+    ...logoCss(),
+    ...L.order.map((id, i) => `  ul[data-bgrid] > li[data-bcard="${id}"] { order: ${i}; }`),
+    "}",
+  ];
+  return lines.join("\n") + "\n";
+}
+function logoCss() {
+  const g = state.logos;
+  return [
+    `  .wl-row { margin-top: ${g.mt}px; justify-content: ${g.spread === "between" ? "space-between" : "center"}; gap: ${g.gap}px; }`,
+    `  .wl-tile { width: ${g.block}px; height: ${g.block}px; transform: rotateX(${g.rx}deg) rotateY(calc(var(--i) * ${g.ry}deg)); }`,
+    `  .wl-img { width: ${g.img}px; height: ${g.img}px; transform: translateZ(${g.z}px); }`,
+  ];
+}
+const texts = () => Object.fromEntries(SMALL_IDS.map((id) => [id, { title: state.text[id].title.trim(), text: state.text[id].text.trim() }]));
+const sources = () => Object.fromEntries(ALL_IDS.map((id) => [id, state.art[id].src]));
+
+// ---------- Frame ----------
+const frame = () => document.querySelector(".stage iframe");
+function render() {
+  const stage = $("#stage"); const [w, h] = DEVICES[state.device];
+  const fit = Math.min(1, (stage.clientHeight - 60) / (h + BEZEL * 2), (stage.clientWidth - 56) / (w + BEZEL * 2));
+  const scale = state.zoom === "fit" ? fit : Number(state.zoom);
+  stage.innerHTML = `<div class="dev" style="width:${(w + BEZEL * 2) * scale}px;height:${(h + BEZEL * 2) * scale + 24}px"><div class="dev-cap">${state.device} · ${w}×${h}</div><div class="bezel" style="transform:scale(${scale})"><iframe title="Business" width="${w}" height="${h}" src="/business"></iframe></div></div>`;
+  frame().addEventListener("load", onFrameLoad);
+  $("#device").value = state.device; $("#zoom").value = state.zoom;
+}
+function onFrameLoad() {
+  const doc = frame().contentDocument; if (!doc) return;
+  if (!doc.getElementById("lab-css")) { const el = doc.createElement("style"); el.id = "lab-css"; doc.head.appendChild(el); }
+  if (!doc.getElementById("lab-hl")) { const el = doc.createElement("style"); el.id = "lab-hl"; el.textContent = ".lab-sel{outline:3px solid #9ee527 !important;outline-offset:-3px}"; doc.head.appendChild(el); }
+  apply(); highlight(); setTimeout(() => scrollToCard(state.selected), 600);
+}
+function applySources(doc) {
+  for (const id of ALL_IDS) doc.querySelectorAll(`[data-art="${id}"]`).forEach((img) => {
+    const src = state.art[id].src;
+    if (src) { if (img.getAttribute("src") !== src) img.setAttribute("src", src); img.setAttribute("data-on", ""); } else img.removeAttribute("data-on");
+  });
+}
+function apply() {
+  const doc = frame()?.contentDocument; if (!doc) return;
+  const css = doc.getElementById("lab-css"); if (css) css.textContent = buildCss();
+  applySources(doc);
+  highlight();
+  pushLive();
+}
+function cardEl(id) { return frame()?.contentDocument?.querySelector(`[data-bcard="${id}"]`); }
+function highlight() {
+  const doc = frame()?.contentDocument; if (!doc) return;
+  doc.querySelectorAll(".lab-sel").forEach((e) => e.classList.remove("lab-sel"));
+  cardEl(state.selected)?.querySelector(".tilt-card")?.classList.add("lab-sel");
+}
+function scrollToCard(id) {
+  const el = cardEl(id); if (!el) return;
+  el.scrollIntoView({ block: "center", behavior: "smooth" });
+}
+
+// ---------- Ao vivo ----------
+const post = (url, body) => fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+function setBadge(ok) { const b = $("#liveBadge"); b.classList.toggle("off", !ok); b.textContent = ok ? "● Ao vivo" : "● Sem ligação ao site"; }
+function pushLive() {
+  clearTimeout(pushLive.t);
+  pushLive.t = setTimeout(async () => { try { await post("/__live/push", { channel: "business", css: buildCss(), sources: sources(), texts: texts() }); setBadge(true); } catch { setBadge(false); } }, 40);
+}
+setInterval(() => fetch("/__live/ping?channel=business").then(() => setBadge(true)).catch(() => setBadge(false)), 5000);
+addEventListener("pagehide", () => navigator.sendBeacon("/__live/push", new Blob([JSON.stringify({ channel: "business", off: true })], { type: "application/json" })));
+
+// ---------- Painel ----------
+function sliderRow(key, label, min, max, step, unit, a) {
+  return `<div class="row"><label for="s-${key}">${label}</label><output id="o-${key}">${a[key]}${unit}</output><input type="range" id="s-${key}" data-key="${key}" data-unit="${unit}" min="${min}" max="${max}" step="${step}" value="${a[key]}"></div>`;
+}
+function renderPanel() {
+  const a = state.art[artId()], L = state.layout;
+  const cardChips = CARDS.map((c) => `<button class="chip ${c.id === state.selected ? "on" : ""}" data-card="${c.id}">${c.name}</button>`).join("");
+  const thumbs = `<button class="none ${!a.src ? "on" : ""}" data-src="" title="Sem imagem">sem</button>` + images.map((src) => `<button class="${a.src === src ? "on" : ""}" data-src="${esc(src)}" title="${esc(src)}" style="background-image:url('${esc(src)}')"></button>`).join("");
+  const seg = (key, opts) => `<div class="seg">${opts.map(([v, t]) => `<button data-set="${key}" data-val="${v}" class="${String(a[key]) === String(v) ? "on" : ""}">${t}</button>`).join("")}</div>`;
+  const orderRows = L.order.map((id, i) => `<div class="order"><span>${i + 1}. ${CARDS.find((c) => c.id === id).name}</span><button class="btn" data-move="${i}" data-dir="-1" ${i === 0 ? "disabled" : ""}>↑</button><button class="btn" data-move="${i}" data-dir="1" ${i === L.order.length - 1 ? "disabled" : ""}>↓</button></div>`).join("");
+  $("#panel").innerHTML = `
+    <div class="group"><h3>Cartão</h3><div class="chips">${cardChips}</div></div>
+    ${state.selected === "tall" ? "" : textGroup()}
+    ${state.selected === "carteiras" ? logosGroup() : ""}
+    <div class="group"><h3>Imagem</h3>
+      ${state.selected === "tall" ? "" : `<p class="hint">Cada cartão aceita até ${SLOTS} imagens</p><div class="chips" style="margin-bottom:10px">${slotIds(state.selected).map((id, i) => `<button class="chip ${i === state.slot ? "on" : ""}" data-slot="${i}">Imagem ${i + 1}${state.art[id].src ? " ●" : ""}</button>`).join("")}</div>`}
+      <div class="thumbs">${thumbs}</div>
+      <label class="btn" style="cursor:pointer">Carregar imagem…<input type="file" id="upload" accept="image/*" hidden></label>
+    </div>
+    <div class="group"><h3>Posição</h3>
+      <p class="hint">Ponto de encaixe no cartão</p>
+      <div class="anchor">${ANCHORS.map((v) => `<button data-set="anchor" data-val="${v}" class="${a.anchor === v ? "on" : ""}" aria-label="${v}"></button>`).join("")}</div>
+      ${sliderRow("x", "Deslocar na horizontal (→)", -120, 120, 1, "px", a)}
+      ${sliderRow("y", "Deslocar na vertical (↓)", -120, 120, 1, "px", a)}
+    </div>
+    <div class="group"><h3>Tamanho</h3>
+      ${sliderRow("w", "Largura (% do cartão)", 5, 150, 1, "%", a)}
+      ${sliderRow("h", "Altura (% do cartão)", 5, 150, 1, "%", a)}
+      ${sliderRow("scale", "Escala", 0.4, 2.5, 0.05, "×", a)}
+      <p class="hint">Ajuste da imagem na caixa</p>
+      ${seg("fit", [["contain", "Inteira"], ["cover", "Preencher"]])}
+    </div>
+    <div class="group"><h3>Aspeto</h3>
+      ${sliderRow("rot", "Rotação", -45, 45, 1, "°", a)}
+      ${sliderRow("opacity", "Opacidade", 0, 100, 1, "%", a)}
+      ${sliderRow("blur", "Desfoque", 0, 12, 0.5, "px", a)}
+      <label class="chk"><input type="checkbox" data-bool="flip" ${a.flip ? "checked" : ""}>Espelhar na horizontal</label>
+      <label class="chk"><input type="checkbox" data-bool="shadow" ${a.shadow ? "checked" : ""}>Sombra</label>
+      <p class="hint">Camada</p>
+      ${seg("layer", [["behind", "Atrás do texto"], ["front", "À frente do texto"]])}
+    </div>
+    <div class="group"><h3>Disposição dos cartões</h3>
+      <p class="hint">Colunas</p>
+      <div class="seg">${[1, 2].map((n) => `<button data-layout="cols" data-val="${n}" class="${L.cols === n ? "on" : ""}">${n} coluna${n > 1 ? "s" : ""}</button>`).join("")}</div>
+      <div class="row"><label for="l-gap">Espaço entre cartões</label><output id="o-gap">${L.gap}px</output><input type="range" id="l-gap" data-lkey="gap" min="0" max="32" step="1" value="${L.gap}"></div>
+      <div class="row"><label for="l-minH">Altura mínima dos cartões pequenos</label><output id="o-minH">${L.minH}px</output><input type="range" id="l-minH" data-lkey="minH" min="100" max="320" step="2" value="${L.minH}"></div>
+      <p class="hint">Cartão das Vantagens</p>
+      <div class="seg">${[["top", "Em cima"], ["bottom", "Em baixo"]].map(([v, t]) => `<button data-layout="tallPos" data-val="${v}" class="${L.tallPos === v ? "on" : ""}">${t}</button>`).join("")}</div>
+      <p class="hint">Ordem dos 4 cartões</p>${orderRows}
+    </div>
+    <div class="group"><p class="hint">Telemóvel real: <b style="color:var(--accent)">http://${location.hostname}:5173/business</b></p></div>`;
+}
+
+function textGroup() {
+  const t = state.text[state.selected];
+  const slider = (k, label, min, max) => `<div class="row"><label for="t-${k}">${label}</label><output id="ot-${k}">${t[k]}px</output><input type="range" id="t-${k}" data-tkey="${k}" min="${min}" max="${max}" step="1" value="${t[k]}"></div>`;
+  return `<div class="group"><h3>Texto (só mobile)</h3>
+    <p class="hint">Vazio = mantém o texto original</p>
+    <label class="hint" for="t-title">Título</label>
+    <input id="t-title" data-tfield="title" value="${esc(t.title)}" style="width:100%;margin-bottom:10px;padding:8px;border-radius:8px;border:1px solid #30403b;background:#0a1110">
+    <label class="hint" for="t-text">Descrição</label>
+    <textarea id="t-text" data-tfield="text" rows="3" style="width:100%;margin-bottom:10px;padding:8px;border-radius:8px;border:1px solid #30403b;background:#0a1110;font:inherit;color:inherit;resize:vertical">${esc(t.text)}</textarea>
+    ${slider("tsize", "Tamanho do título", 12, 30)}
+    ${slider("dsize", "Tamanho da descrição", 10, 20)}
+    <label class="chk"><input type="checkbox" data-tbool="justify" ${t.justify ? "checked" : ""}>Texto justificado</label>
+  </div>`;
+}
+function logosGroup() {
+  const g = state.logos;
+  const sl = (k, label, min, max, unit) => `<div class="row"><label for="g-${k}">${label}</label><output id="og-${k}">${g[k]}${unit}</output><input type="range" id="g-${k}" data-gkey="${k}" data-unit="${unit}" min="${min}" max="${max}" step="1" value="${g[k]}"></div>`;
+  return `<div class="group"><h3>Logos 3D (M-Pesa, e-Mola, mKesh)</h3>
+    <p class="hint">Distribuição</p>
+    <div class="seg">${[["between", "De ponta a ponta"], ["center", "Juntos ao centro"]].map(([v, t]) => `<button data-logo="spread" data-val="${v}" class="${g.spread === v ? "on" : ""}">${t}</button>`).join("")}</div>
+    ${sl("gap", "Espaço entre logos (modo juntos)", 0, 30, "px")}
+    ${sl("mt", "Distância ao texto", 0, 40, "px")}
+    ${sl("block", "Tamanho do bloco", 28, 80, "px")}
+    ${sl("img", "Tamanho do logo", 16, 64, "px")}
+    ${sl("rx", "Inclinação (cima/baixo)", -40, 40, "°")}
+    ${sl("ry", "Rotação lateral", -40, 40, "°")}
+    ${sl("z", "Profundidade do logo", 0, 40, "px")}
+  </div>`;
+}
+function setArt(key, value) {
+  state.art[artId()] = { ...state.art[artId()], [key]: value };
+  persist(); apply();
+}
+const panel = $("#panel");
+panel.addEventListener("click", (e) => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.slot !== undefined) { state.slot = Number(t.dataset.slot); persist(); renderPanel(); return; }
+  if (t.dataset.card) { state.selected = t.dataset.card; state.slot = 0; persist(); renderPanel(); highlight(); scrollToCard(state.selected); return; }
+  if (t.dataset.src !== undefined) { setArt("src", t.dataset.src); renderPanel(); return; }
+  if (t.dataset.set) { const v = t.dataset.set === "anchor" ? t.dataset.val : t.dataset.val; setArt(t.dataset.set, v); renderPanel(); return; }
+  if (t.dataset.logo) { state.logos = { ...state.logos, [t.dataset.logo]: t.dataset.val }; persist(); apply(); renderPanel(); return; }
+  if (t.dataset.layout) { const v = t.dataset.layout === "cols" ? Number(t.dataset.val) : t.dataset.val; state.layout = { ...state.layout, [t.dataset.layout]: v }; persist(); apply(); renderPanel(); return; }
+  if (t.dataset.move !== undefined) {
+    const i = Number(t.dataset.move), j = i + Number(t.dataset.dir), order = [...state.layout.order];
+    if (j < 0 || j >= order.length) return;
+    [order[i], order[j]] = [order[j], order[i]]; state.layout = { ...state.layout, order }; persist(); apply(); renderPanel();
+  }
+});
+panel.addEventListener("input", (e) => {
+  const t = e.target;
+  if (t.dataset.key) { const v = Number(t.value); $("#o-" + t.dataset.key).textContent = v + t.dataset.unit; setArt(t.dataset.key, v); }
+  if (t.dataset.tfield) { state.text[state.selected] = { ...state.text[state.selected], [t.dataset.tfield]: t.value }; persist(); apply(); }
+  if (t.dataset.tkey) { const v = Number(t.value); $("#ot-" + t.dataset.tkey).textContent = v + "px"; state.text[state.selected] = { ...state.text[state.selected], [t.dataset.tkey]: v }; persist(); apply(); }
+  if (t.dataset.gkey) { const v = Number(t.value); $("#og-" + t.dataset.gkey).textContent = v + t.dataset.unit; state.logos = { ...state.logos, [t.dataset.gkey]: v }; persist(); apply(); }
+  if (t.dataset.lkey) { const v = Number(t.value); $("#o-" + t.dataset.lkey).textContent = v + "px"; state.layout = { ...state.layout, [t.dataset.lkey]: v }; persist(); apply(); }
+});
+panel.addEventListener("change", async (e) => {
+  const t = e.target;
+  if (t.dataset.bool) setArt(t.dataset.bool, t.checked);
+  if (t.dataset.tbool) { state.text[state.selected] = { ...state.text[state.selected], [t.dataset.tbool]: t.checked }; persist(); apply(); }
+  if (t.id === "upload" && t.files[0]) {
+    const file = t.files[0];
+    try {
+      const data = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); });
+      const resp = await (await post("/__lab/upload", { name: file.name, data })).json();
+      if (!resp.ok) throw new Error(resp.error);
+      await loadImages(); setArt("src", resp.src); renderPanel(); toast("Imagem carregada: " + resp.src);
+    } catch (err) { toast("Erro ao carregar: " + err.message, true); }
+  }
+});
+
+async function loadImages() { try { images = await (await fetch("/__lab/images")).json(); } catch { images = []; } }
+
+// ---------- Cabeçalho ----------
+$("#device").innerHTML = Object.keys(DEVICES).map((n) => `<option>${n}</option>`).join("");
+$("#device").onchange = (e) => { state.device = e.target.value; persist(); render(); };
+$("#zoom").onchange = (e) => { state.zoom = e.target.value; persist(); render(); };
+$("#goto").onclick = () => scrollToCard(state.selected);
+$("#reload").onclick = () => frame().contentWindow.location.reload();
+$("#copy").onclick = async () => { try { await navigator.clipboard.writeText(buildCss()); toast("CSS copiado"); } catch { toast("Não foi possível copiar (precisa de localhost)", true); } };
+$("#save").onclick = async () => {
+  try {
+    const resp = await (await post("/__lab/save", { css: buildCss(), sources: sources(), texts: texts(), config: state })).json();
+    if (!resp.ok) throw new Error(resp.error);
+    toast("Guardado em src/business-mobile.css e src/data/businessArt.json");
+  } catch (err) { toast("Erro ao guardar: " + err.message, true); }
+};
+$("#reset").onclick = async () => {
+  const saved = await (await fetch("/__lab/load")).json();
+  state = saved ? merge(defaults(), saved) : defaults();
+  persist(); renderPanel(); apply(); toast("Reposto o que está guardado no projeto");
+};
+addEventListener("resize", () => { clearTimeout(render.t); render.t = setTimeout(render, 150); });
+
+(async function init() {
+  await loadImages();
+  if (!localStorage.getItem(STORE_KEY)) {
+    try { const saved = await (await fetch("/__lab/load")).json(); if (saved) state = merge(defaults(), saved); } catch {}
+  }
+  renderPanel(); render(); pushLive();
+})();
+</script>
+</body>
+</html>

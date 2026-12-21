@@ -1,0 +1,6 @@
+/* Ajustes mobile (<768px) geridos pelo laboratório mobile (npm run playground:mobile). */
+@media (max-width: 767px) {
+  html{font-size:85% !important}
+  main h1{font-size:40px !important;line-height:1.05 !important}
+  main p{line-height:1.4 !important}
+}

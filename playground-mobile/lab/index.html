@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>iMali — Laboratório Mobile</title>
+<style>
+:root{--app:#090e0f;--panel:#0f1717;--line:#263432;--white:#f4f9f6;--muted:#91a3a0;--accent:#9ee527;--font:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font:13px/1.4 var(--font);background:var(--app);color:var(--white)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#app{height:100vh;display:flex;flex-direction:column}
+header{height:56px;flex:none;display:flex;align-items:center;gap:10px;padding:0 18px;border-bottom:1px solid var(--line);background:#0d1514}
+.brand{display:flex;align-items:center;gap:10px;font-weight:750;margin-right:8px}
+.mark{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:900;color:#0c1508;background:linear-gradient(130deg,#b3fc43,#77aa19)}
+.sp{flex:1}
+.badge{font-size:11px;color:#b9f487;border:1px solid #3e5e41;background:#1c2d20;border-radius:999px;padding:4px 10px}
+.badge.live{color:#fff;border-color:#4f8a3a;background:#27431f}.badge.live.off{color:#fb7185;border-color:#6a3e40;background:#3a1f22}
+.txt{width:100%;min-height:58px;margin-bottom:8px;resize:vertical;font:12px/1.4 var(--font)}
+.btn,select.btn{height:32px;padding:0 12px;border:1px solid #30403b;border-radius:8px;background:#162220;font-weight:600;font-size:12px;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{background:#21352e;border-color:#527c45}
+.btn.on{background:#25392c;border-color:#3e5e41;color:#b9f487}
+.btn.green{background:var(--accent);border-color:var(--accent);color:#102009}
+.btn.green:hover{background:#b9f251}
+main{flex:1;display:flex;min-height:0}
+aside{width:340px;flex:none;border-right:1px solid var(--line);background:var(--panel);overflow:auto}
+.group{padding:14px 16px;border-bottom:1px solid var(--line)}
+.group h3{margin:0 0 10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.row{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;margin-bottom:10px}
+.row label{font-size:12px}
+.row output{font-variant-numeric:tabular-nums;color:var(--accent);font-size:12px;min-width:46px;text-align:right}
+.row output.off{color:#5f726d}
+.row input[type=range]{grid-column:1/2;width:100%;accent-color:var(--accent)}
+.row .reset{grid-column:2/3;height:22px;width:22px;border:1px solid #30403b;border-radius:6px;background:transparent;color:var(--muted);line-height:1;padding:0}
+.row .reset:hover{color:#fff;border-color:#527c45}
+.chk{display:flex;gap:8px;align-items:center;margin-bottom:8px;font-size:12px;cursor:pointer}
+.chk input{accent-color:var(--accent)}
+.stat{font-size:12px;color:var(--muted);margin:4px 0 0}
+.stat b{color:#fb7185}.stat b.ok{color:var(--accent)}
+textarea{width:100%;height:140px;resize:vertical;background:#0a1110;border:1px solid var(--line);border-radius:8px;padding:8px;font:12px/1.5 ui-monospace,Consolas,monospace}
+.tabs{display:flex;position:sticky;top:0;z-index:3;background:#0d1514;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;padding:11px 4px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);font-weight:650;font-size:12px}
+.tabs button.on{color:#b9f487;border-bottom-color:var(--accent)}
+[hidden]{display:none !important}
+.sel-head{padding:14px 16px;border-bottom:1px solid var(--line)}
+.sel-head code{display:block;margin-top:6px;font:11px/1.4 ui-monospace,Consolas,monospace;color:#7fb069;word-break:break-all}
+.sel-nav{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.sel-nav .btn{height:28px;padding:0 9px}
+.prop{display:grid;grid-template-columns:96px 1fr 22px;gap:6px;align-items:center;margin-bottom:7px;font-size:12px}
+.prop label{color:var(--muted)}
+.prop.set label{color:#b9f487}
+.prop input,.prop select{width:100%;height:28px;background:#0a1110;border:1px solid var(--line);border-radius:6px;padding:0 6px;min-width:0}
+.prop input[type=color]{padding:1px;cursor:pointer}
+.prop input.dim,.prop select.dim{color:#6c807a}
+.prop .reset{height:22px;width:22px;border:1px solid #30403b;border-radius:6px;background:transparent;color:var(--muted);padding:0;line-height:1}
+.prop .reset:hover{color:#fff;border-color:#527c45}
+.sec{display:flex;align-items:center;gap:6px;padding:8px 16px;border-bottom:1px solid var(--line)}
+.sec .name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.sec .name small{display:block;color:var(--muted);font-size:10px}
+.sec.hid .name{opacity:.4;text-decoration:line-through}
+.sec .btn{height:26px;min-width:26px;padding:0 6px}
+.stage{flex:1;min-width:0;overflow:auto;display:flex;align-items:center;justify-content:center;gap:40px;padding:28px;background:radial-gradient(circle at 50% 0,#13201d,#090e0f 70%)}
+.dev{flex:none;position:relative}
+.dev-cap{position:absolute;left:0;right:0;top:-22px;text-align:center;font-size:11px;color:var(--muted)}
+.bezel{border-radius:46px;background:#000;padding:12px;box-shadow:0 0 0 2px #2a3330,0 30px 70px #000a;transform-origin:top left}
+.bezel iframe{display:block;border:0;border-radius:34px;background:#fff}
+.notch{position:absolute;top:20px;left:50%;width:90px;height:24px;margin-left:-45px;border-radius:14px;background:#000;pointer-events:none;z-index:2}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1f3a22;border:1px solid #3e6a3f;padding:9px 16px;border-radius:9px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}.toast.err{background:#3a1f22;border-color:#6a3e40}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand"><span class="mark">i</span><span>Laboratório Mobile</span></div>
+    <select id="device" class="btn" aria-label="Dispositivo"></select>
+    <button id="rotate" class="btn" title="Rodar">⟳ Rodar</button>
+    <select id="route" class="btn" aria-label="Página">
+      <option value="/">Início</option><option value="/business">Business</option>
+      <option value="/tarifario">Tarifário</option><option value="/contactos">Contactos</option>
+    </select>
+    <select id="zoom" class="btn" aria-label="Zoom">
+      <option value="fit">Ajustar</option><option value="1">100%</option><option value="0.75">75%</option><option value="0.5">50%</option>
+    </select>
+    <button id="compare" class="btn" title="Mostrar 3 tamanhos lado a lado">Comparar 3</button>
+    <button id="notchBtn" class="btn on">Notch</button>
+    <button id="pick" class="btn" title="Clica num elemento do telemóvel para o personalizar">⌖ Selecionar</button>
+    <div class="sp"></div>
+    <span class="badge live" id="liveBadge" title="Tudo o que mexes aqui aparece de imediato em qualquer browser/telemóvel que tenha o site aberto (porta 5173).">● Ao vivo</span>
+    <span class="badge" title="Tudo o que fazes aqui só se aplica abaixo de 768px. Escolhe «Desktop» no seletor de dispositivo para confirmar que fica igual.">Só mobile &lt;768px</span>
+    <button id="reload" class="btn">Recarregar</button>
+    <button id="copy" class="btn">Copiar CSS</button>
+    <button id="save" class="btn green">Guardar no projeto</button>
+  </header>
+  <main>
+    <aside>
+      <nav class="tabs"><button data-tab="global" class="on">Global</button><button data-tab="el">Elemento</button><button data-tab="secs">Secções</button></nav>
+      <div id="panel"></div><div id="inspector" hidden></div><div id="sections" hidden></div>
+    </aside>
+    <section class="stage" id="stage"></section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const DEVICES = {
+  "iPhone SE": [375, 667], "iPhone 14": [390, 844], "iPhone 15 Pro Max": [430, 932],
+  "Pixel 7": [412, 915], "Galaxy S23": [360, 780], "Galaxy Fold (fechado)": [280, 653],
+  "iPad mini": [744, 1133], "Desktop (só verificação)": [1280, 800],
+};
+const COMPARE = ["Galaxy S23", "iPhone 14", "iPhone 15 Pro Max"];
+const MOBILE_QUERY = "(max-width: 767px)";
+const BEZEL = 12;
+const TOUCH_MIN = 44;
+const STORE_KEY = "imali-mobile-lab-v1";
+
+// Controlos com valor (undefined = não aplicado, usa o valor original do site).
+const SLIDERS = [
+  { group: "Texto", key: "fontScale", label: "Escala global do texto", min: 80, max: 120, step: 1, unit: "%", def: 100, css: v => `html{font-size:${v}% !important}` },
+  { group: "Texto", key: "h1", label: "Título principal (h1)", min: 28, max: 64, step: 1, unit: "px", def: 48, css: v => `main h1{font-size:${v}px !important;line-height:1.05 !important}` },
+  { group: "Texto", key: "h2", label: "Títulos de secção (h2)", min: 22, max: 48, step: 1, unit: "px", def: 32, css: v => `main h2{font-size:${v}px !important;line-height:1.1 !important}` },
+  { group: "Texto", key: "lineH", label: "Altura de linha dos parágrafos", min: 1.2, max: 2, step: .05, unit: "", def: 1.5, css: v => `main p{line-height:${v} !important}` },
+  { group: "Espaçamento", key: "padX", label: "Margem lateral das secções", min: 0, max: 40, step: 1, unit: "px", def: 16, css: v => `main section{padding-left:${v}px !important;padding-right:${v}px !important}` },
+  { group: "Espaçamento", key: "padY", label: "Espaço vertical entre secções", min: 16, max: 120, step: 2, unit: "px", def: 64, css: v => `main section:not(#topo){padding-top:${v}px !important;padding-bottom:${v}px !important}` },
+  { group: "Espaçamento", key: "heroTop", label: "Topo do hero (sob a navbar)", min: 72, max: 200, step: 2, unit: "px", def: 128, css: v => `#topo{padding-top:${v}px !important}` },
+  { group: "Navbar", key: "navTop", label: "Distância ao topo", min: 0, max: 32, step: 1, unit: "px", def: 16, css: v => `header.fixed{top:${v}px !important}` },
+  { group: "Navbar", key: "navSide", label: "Margem lateral", min: 0, max: 32, step: 1, unit: "px", def: 16, css: v => `header.fixed{width:calc(100% - ${v * 2}px) !important}` },
+  { group: "Formas", key: "radius", label: "Raio dos cartões", min: 0, max: 48, step: 1, unit: "px", def: 24, css: v => `main [class*="rounded-"]:not(.rounded-full){border-radius:${v}px !important}` },
+];
+const TOGGLES = [
+  { key: "hideMarquee", label: "Esconder faixa de parceiros", css: ".marquee{display:none !important}" },
+  { key: "hideBlobs", label: "Esconder manchas desfocadas (mais leve)", css: 'main [class*="blur-3xl"]{display:none !important}' },
+  { key: "noAnim", label: "Desligar animações CSS", css: "*,*::before,*::after{animation:none !important;transition:none !important}" },
+  { key: "hideNavCta", label: "Esconder botão da navbar", css: "header.fixed .btn-shine{display:none !important}" },
+];
+
+const $ = (s) => document.querySelector(s);
+const toast = (msg, err) => {
+  const t = $("#toast");
+  t.textContent = msg; t.className = "toast show" + (err ? " err" : "");
+  clearTimeout(toast.t); toast.t = setTimeout(() => (t.className = "toast"), 2600);
+};
+
+const defaults = () => ({ device: "iPhone 14", landscape: false, route: "/", zoom: "fit", compare: false, notch: true, vals: {}, toggles: {}, custom: "", edits: {}, texts: [], order: [], selectMode: false, similar: false, tab: "global", audit: { touch: false, overflow: false } });
+let state = { ...defaults(), ...JSON.parse(localStorage.getItem(STORE_KEY) || "{}") };
+const persist = () => localStorage.setItem(STORE_KEY, JSON.stringify(state));
+
+// ---------- CSS gerado ----------
+function buildCss() {
+  const rules = [
+    ...SLIDERS.filter(s => state.vals[s.key] !== undefined).map(s => s.css(state.vals[s.key])),
+    ...TOGGLES.filter(t => state.toggles[t.key]).map(t => t.css),
+  ];
+  if (state.order.length) {
+    rules.push("main{display:flex !important;flex-direction:column !important}");
+    state.order.forEach((sel, i) => rules.push(`${sel}{order:${i} !important}`));
+  }
+  for (const [sel, props] of Object.entries(state.edits)) {
+    const body = Object.entries(props).map(([k, v]) => `${k}:${v} !important`).join(";");
+    if (body) rules.push(`${sel}{${body}}`);
+  }
+  if (state.custom.trim()) rules.push(state.custom.trim());
+  if (!rules.length) return "/* Ajustes mobile (<768px) geridos pelo laboratório mobile (npm run playground:mobile). */\n";
+  return `/* Ajustes mobile (<768px) geridos pelo laboratório mobile (npm run playground:mobile). */\n@media ${MOBILE_QUERY} {\n${rules.map(r => "  " + r.replace(/\n/g, "\n  ")).join("\n")}\n}\n`;
+}
+
+// ---------- Frames ----------
+function sizeOf(name) {
+  const [w, h] = DEVICES[name];
+  return state.landscape && !state.compare ? [h, w] : [w, h];
+}
+function frameNames() { return state.compare ? COMPARE : [state.device]; }
+
+function render() {
+  const stage = $("#stage");
+  stage.innerHTML = "";
+  const names = frameNames();
+  const sizes = names.map(sizeOf);
+  const totalW = sizes.reduce((a, [w]) => a + w + BEZEL * 2, 0) + (names.length - 1) * 40 + 56;
+  const maxH = Math.max(...sizes.map(([, h]) => h)) + BEZEL * 2 + 90;
+  const fit = Math.min(1, (stage.clientWidth || innerWidth - 340) / totalW, (stage.clientHeight || innerHeight - 56) / maxH);
+  const scale = state.zoom === "fit" ? fit : Number(state.zoom);
+  names.forEach((name, i) => {
+    const [w, h] = sizes[i];
+    const dev = document.createElement("div");
+    dev.className = "dev";
+    dev.style.width = (w + BEZEL * 2) * scale + "px";
+    dev.style.height = (h + BEZEL * 2) * scale + "px";
+    dev.innerHTML = `<div class="dev-cap">${name} · ${w}×${h}</div>
+      <div class="bezel" style="transform:scale(${scale})">${state.notch && w < 600 ? '<span class="notch"></span>' : ""}
+      <iframe title="${name}" width="${w}" height="${h}" src="${state.route}"></iframe></div>`;
+    stage.appendChild(dev);
+    const frame = dev.querySelector("iframe");
+    frame.addEventListener("load", () => prepareFrame(frame));
+  });
+  updateButtons();
+}
+
+const frames = () => [...document.querySelectorAll(".stage iframe")];
+function prepareFrame(frame) {
+  const doc = frame.contentDocument;
+  if (!doc) return;
+  for (const id of ["lab-css", "lab-audit"]) {
+    if (!doc.getElementById(id)) { const el = doc.createElement("style"); el.id = id; doc.head.appendChild(el); }
+  }
+  attachPicker(frame);
+  applyCss(frame);
+  renderSections();
+  if (selPath) reselect();
+}
+function applyCss(frame) {
+  const doc = frame.contentDocument;
+  if (!doc) return;
+  const css = doc.getElementById("lab-css");
+  if (css) css.textContent = buildCss();
+  applyTexts(frame);
+  const audit = doc.getElementById("lab-audit");
+  if (audit) audit.textContent = ".lab-small{outline:2px solid #f43f5e !important;outline-offset:1px}.lab-over{outline:2px dashed #f59e0b !important}.lab-hover{outline:2px solid #60a5fa !important;outline-offset:-2px;cursor:crosshair !important}.lab-sel{outline:2px solid #9ee527 !important;outline-offset:-2px}";
+}
+function applyAll() { frames().forEach(applyCss); runAudit(); markSel(); pushLive(); }
+
+// ---------- Ao vivo (telemóvel real / outros browsers com o site aberto) ----------
+const livePost = (url, body) => fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+function setLiveBadge(ok) {
+  const b = $("#liveBadge");
+  b.classList.toggle("off", !ok);
+  b.textContent = ok ? "● Ao vivo" : "● Sem ligação ao site";
+}
+function pushLive() {
+  clearTimeout(pushLive.t);
+  pushLive.t = setTimeout(async () => {
+    try { await livePost("/__live/push", { channel: "mobile", css: buildCss(), texts: state.texts }); setLiveBadge(true); }
+    catch { setLiveBadge(false); }
+  }, 40);
+}
+setInterval(() => fetch("/__live/ping?channel=mobile").then(() => setLiveBadge(true)).catch(() => setLiveBadge(false)), 5000);
+// Ao fechar o laboratório, os outros ecrãs voltam ao que está guardado no projeto.
+addEventListener("pagehide", () => navigator.sendBeacon("/__live/push", new Blob([JSON.stringify({ channel: "mobile", off: true })], { type: "application/json" })));
+
+// ---------- Textos só mobile ----------
+function ownTextNodes(el) { return [...el.childNodes].filter(n => n.nodeType === 3); }
+function applyTexts(frame) {
+  const doc = frame.contentDocument;
+  if (!doc) return;
+  const mobile = frame.contentWindow.matchMedia(MOBILE_QUERY).matches;
+  for (const { sel, idx, orig, text } of state.texts) {
+    const node = ownTextNodes(doc.querySelector(sel) || { childNodes: [] })[idx];
+    if (!node) continue;
+    const [, lead, , trail] = node.nodeValue.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    const next = lead + (mobile ? text : orig) + trail;
+    if (node.nodeValue !== next) node.nodeValue = next;
+  }
+}
+function setText(idx, orig, text) {
+  const sel = cssPath(selEl);
+  const rest = state.texts.filter(t => !(t.sel === sel && t.idx === idx));
+  state.texts = text === orig ? rest : [...rest, { sel, idx, orig, text }];
+  persist(); applyAll();
+}
+function removeText(idx) {
+  const sel = cssPath(selEl);
+  const entry = state.texts.find(t => t.sel === sel && t.idx === idx);
+  if (!entry) return;
+  const node = ownTextNodes(selEl)[idx];
+  const [, lead, , trail] = node.nodeValue.match(/^(\s*)([\s\S]*?)(\s*)$/);
+  node.nodeValue = lead + entry.orig + trail;
+  state.texts = state.texts.filter(t => t !== entry);
+  persist(); applyAll();
+}
+
+// ---------- Auditoria ----------
+function runAudit() {
+  let small = 0, over = 0, scrollX = false;
+  frames().forEach((frame) => {
+    const doc = frame.contentDocument; const win = frame.contentWindow;
+    if (!doc || !doc.body) return;
+    doc.querySelectorAll(".lab-small").forEach(e => e.classList.remove("lab-small"));
+    doc.querySelectorAll(".lab-over").forEach(e => e.classList.remove("lab-over"));
+    const vw = doc.documentElement.clientWidth;
+    if (frame === frames()[0]) scrollX = doc.documentElement.scrollWidth > vw + 1;
+    if (state.audit.touch) {
+      doc.querySelectorAll("a[href],button,input,select,[role=button]").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.width && r.height && (r.width < TOUCH_MIN || r.height < TOUCH_MIN) && getComputedStyle(el).visibility !== "hidden") {
+          el.classList.add("lab-small"); if (frame === frames()[0]) small++;
+        }
+      });
+    }
+    if (state.audit.overflow) {
+      doc.querySelectorAll("main *, header *").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.width && r.right > vw + 1 && !el.closest("[aria-hidden=true]") && !el.closest(".marquee, .overflow-hidden")) {
+          el.classList.add("lab-over"); if (frame === frames()[0]) over++;
+        }
+      });
+    }
+  });
+  const el = $("#auditStat");
+  if (el) el.innerHTML =
+    `Scroll horizontal: ${scrollX ? "<b>sim</b>" : '<b class="ok">não</b>'}` +
+    (state.audit.touch ? ` · alvos &lt;${TOUCH_MIN}px: ${small ? `<b>${small}</b>` : '<b class="ok">0</b>'}` : "") +
+    (state.audit.overflow ? ` · fora do ecrã: ${over ? `<b>${over}</b>` : '<b class="ok">0</b>'}` : "");
+}
+
+// ---------- Painel ----------
+function buildPanel() {
+  const p = $("#panel");
+  let html = "";
+  let group = "";
+  for (const s of SLIDERS) {
+    if (s.group !== group) { if (group) html += "</div>"; group = s.group; html += `<div class="group"><h3>${group}</h3>`; }
+    html += `<div class="row"><label for="s-${s.key}">${s.label}</label><output id="o-${s.key}"></output>
+      <input type="range" id="s-${s.key}" min="${s.min}" max="${s.max}" step="${s.step}" value="${s.def}">
+      <button class="reset" data-reset="${s.key}" title="Repor original" aria-label="Repor ${s.label}">↺</button></div>`;
+  }
+  html += "</div><div class=\"group\"><h3>Opções</h3>";
+  for (const t of TOGGLES) html += `<label class="chk"><input type="checkbox" data-toggle="${t.key}">${t.label}</label>`;
+  html += `</div><div class="group"><h3>Auditoria</h3>
+    <label class="chk"><input type="checkbox" data-audit="touch">Realçar alvos de toque &lt; ${TOUCH_MIN}px (vermelho)</label>
+    <label class="chk"><input type="checkbox" data-audit="overflow">Realçar elementos fora do ecrã (laranja)</label>
+    <p class="stat" id="auditStat"></p></div>
+    <div class="group"><h3>CSS livre (dentro de @media ${MOBILE_QUERY})</h3>
+    <textarea id="custom" spellcheck="false" placeholder="main h1 { letter-spacing: -0.02em !important; }"></textarea></div>
+    <div class="group"><h3>Telemóvel real</h3><p class="stat">Abre o site na rede local para confirmar no aparelho: <b class="ok" id="lan"></b></p></div>`;
+  p.innerHTML = html;
+  $("#lan").textContent = `http://${location.hostname}:5173/`;
+
+  p.addEventListener("input", (e) => {
+    const t = e.target;
+    if (t.type === "range") { state.vals[t.id.slice(2)] = Number(t.value); refreshValues(); applyAll(); persist(); }
+    if (t.id === "custom") { state.custom = t.value; applyAll(); persist(); }
+  });
+  p.addEventListener("change", (e) => {
+    const t = e.target;
+    if (t.dataset.toggle) { state.toggles[t.dataset.toggle] = t.checked; applyAll(); persist(); }
+    if (t.dataset.audit) { state.audit[t.dataset.audit] = t.checked; applyAll(); persist(); }
+  });
+  p.addEventListener("click", (e) => {
+    const key = e.target.dataset?.reset;
+    if (key) { delete state.vals[key]; refreshValues(); applyAll(); persist(); }
+  });
+  refreshValues();
+  $("#custom").value = state.custom;
+  p.querySelectorAll("[data-toggle]").forEach(c => (c.checked = !!state.toggles[c.dataset.toggle]));
+  p.querySelectorAll("[data-audit]").forEach(c => (c.checked = !!state.audit[c.dataset.audit]));
+}
+function refreshValues() {
+  for (const s of SLIDERS) {
+    const v = state.vals[s.key];
+    const out = $("#o-" + s.key), inp = $("#s-" + s.key);
+    out.textContent = v === undefined ? "auto" : v + s.unit;
+    out.className = v === undefined ? "off" : "";
+    inp.value = v === undefined ? s.def : v;
+  }
+}
+function updateButtons() {
+  $("#compare").classList.toggle("on", state.compare);
+  $("#notchBtn").classList.toggle("on", state.notch);
+  $("#rotate").disabled = state.compare;
+  $("#device").disabled = state.compare;
+  $("#device").value = state.device;
+  $("#route").value = state.route;
+  $("#zoom").value = state.zoom;
+}
+
+// ---------- Inspetor de elementos ----------
+const PROPS = [
+  ["Tipografia", [
+    ["font-size", "Tamanho", "num", "px", 1], ["line-height", "Altura de linha", "num", "", .05],
+    ["letter-spacing", "Espaço letras", "num", "px", .1],
+    ["font-weight", "Peso", "sel", ["300", "400", "500", "600", "700", "800", "900"]],
+    ["text-align", "Alinhamento", "sel", ["left", "center", "right"]], ["color", "Cor do texto", "color"]]],
+  ["Caixa", [
+    ["background-color", "Fundo", "color"],
+    ["padding-top", "Padding topo", "num", "px", 1], ["padding-bottom", "Padding baixo", "num", "px", 1],
+    ["padding-left", "Padding esq.", "num", "px", 1], ["padding-right", "Padding dir.", "num", "px", 1],
+    ["margin-top", "Margem topo", "num", "px", 1], ["margin-bottom", "Margem baixo", "num", "px", 1],
+    ["border-radius", "Raio", "num", "px", 1], ["opacity", "Opacidade", "num", "", .05]]],
+  ["Dimensões", [
+    ["width", "Largura", "num", "%", 1], ["max-width", "Largura máx.", "num", "px", 1],
+    ["height", "Altura", "num", "px", 1], ["min-height", "Altura mín.", "num", "px", 1],
+    ["object-fit", "Ajuste imagem", "sel", ["cover", "contain"]], ["overflow", "Overflow", "sel", ["hidden", "visible"]]]],
+  ["Disposição", [
+    ["display", "Display", "sel", ["none", "block", "flex", "grid", "inline-block"]],
+    ["flex-direction", "Direção", "sel", ["row", "column", "row-reverse", "column-reverse"]],
+    ["grid-template-columns", "Colunas grelha", "sel", ["1fr", "repeat(2,1fr)", "repeat(3,1fr)"]],
+    ["gap", "Espaço entre", "num", "px", 1], ["order", "Ordem", "num", "", 1],
+    ["align-items", "Alinhar itens", "sel", ["flex-start", "center", "flex-end", "stretch"]],
+    ["justify-content", "Justificar", "sel", ["flex-start", "center", "space-between", "flex-end"]]]],
+];
+let selEl = null, selFrame = null, selPath = null, hoverEl = null;
+
+function cssPath(el) {
+  const parts = [];
+  for (let n = el; n && n.nodeType === 1 && !["BODY", "HTML"].includes(n.tagName); n = n.parentElement) {
+    if (n.id) { parts.unshift("#" + CSS.escape(n.id)); break; }
+    const i = [...n.parentNode.children].indexOf(n) + 1;
+    parts.unshift(`${n.tagName.toLowerCase()}:nth-child(${i})`);
+    if (!n.parentElement || n.parentElement.tagName === "BODY") parts.unshift("body >");
+  }
+  return parts.join(" > ").replace("body > >", "body >");
+}
+function similarPath(el) {
+  const cls = [...el.classList].filter(c => !c.startsWith("lab-")).map(c => "." + CSS.escape(c)).join("");
+  return cls ? `main ${el.tagName.toLowerCase()}${cls}` : cssPath(el);
+}
+const targetSelector = () => (state.similar ? similarPath(selEl) : cssPath(selEl));
+
+function attachPicker(frame) {
+  const doc = frame.contentDocument;
+  if (!doc || doc.__labPicker) return;
+  doc.__labPicker = true;
+  doc.addEventListener("mouseover", (e) => {
+    if (!state.selectMode) return;
+    hoverEl?.classList.remove("lab-hover");
+    hoverEl = e.target; hoverEl.classList.add("lab-hover");
+  }, true);
+  doc.addEventListener("mouseout", (e) => { e.target.classList.remove("lab-hover"); }, true);
+  doc.addEventListener("click", (e) => {
+    if (!state.selectMode) return;
+    e.preventDefault(); e.stopPropagation();
+    e.target.classList.remove("lab-hover");
+    selectEl(e.target, frame);
+  }, true);
+}
+function selectEl(el, frame) {
+  if (!el || ["HTML", "BODY"].includes(el.tagName)) return;
+  selEl = el; selFrame = frame; selPath = cssPath(el);
+  markSel(); setTab("el"); renderInspector();
+}
+function reselect() {
+  const frame = frames()[0]; const el = frame?.contentDocument?.querySelector(selPath);
+  if (el) { selEl = el; selFrame = frame; markSel(); }
+}
+function markSel() {
+  frames().forEach(f => f.contentDocument?.querySelectorAll(".lab-sel").forEach(e => e.classList.remove("lab-sel")));
+  if (selEl?.isConnected && state.tab === "el") selEl.classList.add("lab-sel");
+}
+function toHex(rgb) {
+  const m = rgb.match(/[\d.]+/g);
+  if (!m || (m.length > 3 && Number(m[3]) === 0)) return "#ffffff";
+  return "#" + m.slice(0, 3).map(n => Number(n).toString(16).padStart(2, "0")).join("");
+}
+function setEdit(prop, val) {
+  const sel = targetSelector();
+  const next = { ...(state.edits[sel] || {}) };
+  if (val === null || val === "") delete next[prop]; else next[prop] = val;
+  const edits = { ...state.edits };
+  if (Object.keys(next).length) edits[sel] = next; else delete edits[sel];
+  state.edits = edits; persist(); applyAll(); renderSections();
+}
+function renderInspector() {
+  const box = $("#inspector");
+  if (!selEl || !selEl.isConnected) {
+    box.innerHTML = '<div class="group"><p class="stat">Liga <b class="ok">⌖ Selecionar</b> no topo e clica num elemento do telemóvel (texto, imagem, cartão, secção…).</p></div>';
+    return;
+  }
+  const sel = targetSelector(); const ed = state.edits[sel] || {};
+  const cs = selFrame.contentWindow.getComputedStyle(selEl);
+  const cls = [...selEl.classList].filter(c => !c.startsWith("lab-")).join(" ");
+  let html = `<div class="sel-head"><b>&lt;${selEl.tagName.toLowerCase()}&gt;</b> <span style="color:var(--muted)">${esc(cls.slice(0, 60))}</span>
+    <code>${esc(sel)}</code>
+    <div class="sel-nav"><button class="btn" data-nav="up">↑ Pai</button><button class="btn" data-nav="down">↓ Filho</button>
+    <button class="btn" data-nav="prev">← Anterior</button><button class="btn" data-nav="next">→ Seguinte</button>
+    <button class="btn" data-nav="clear">Repor elemento</button></div>
+    <label class="chk" style="margin:10px 0 0"><input type="checkbox" id="similar" ${state.similar ? "checked" : ""}>Aplicar a todos os semelhantes (mesmas classes)</label></div>`;
+  const path = cssPath(selEl);
+  const textNodes = ownTextNodes(selEl).map((n, i) => ({ n, i })).filter(({ n }) => n.nodeValue.trim());
+  if (textNodes.length) {
+    html += '<div class="group"><h3>Texto (só mobile)</h3>';
+    for (const { n, i } of textNodes) {
+      const entry = state.texts.find(t => t.sel === path && t.idx === i);
+      const current = entry ? entry.text : n.nodeValue.trim();
+      html += `<textarea class="txt" data-ti="${i}" data-orig="${esc(entry ? entry.orig : n.nodeValue.trim())}">${esc(current)}</textarea>
+        <div style="margin:-2px 0 10px;display:flex;gap:8px;align-items:center"><button class="btn" data-textreset="${i}" ${entry ? "" : "disabled"}>Repor original</button><span class="stat" style="margin:0">${entry ? "alterado no mobile" : "original"}</span></div>`;
+    }
+    html += '<p class="stat">O desktop mantém sempre o texto original.</p></div>';
+  }
+  for (const [group, props] of PROPS) {
+    html += `<div class="group"><h3>${group}</h3>`;
+    for (const [k, label, type, a, b] of props) {
+      const own = ed[k]; const set = own !== undefined;
+      const raw = set ? own : cs.getPropertyValue(k);
+      let input;
+      if (type === "num") {
+        const n = parseFloat(raw); const v = Number.isFinite(n) ? Math.round(n * 100) / 100 : "";
+        input = `<input type="number" step="${b}" data-k="${k}" data-u="${a}" value="${v}" class="${set ? "" : "dim"}">`;
+      } else if (type === "color") {
+        input = `<input type="color" data-k="${k}" value="${toHex(raw)}">`;
+      } else {
+        const opts = ['<option value="">original</option>', ...a.map(o => `<option ${set && own === o ? "selected" : ""}>${o}</option>`)];
+        input = `<select data-k="${k}" class="${set ? "" : "dim"}">${opts.join("")}</select>`;
+      }
+      html += `<div class="prop ${set ? "set" : ""}"><label>${label}</label>${input}<button class="reset" data-rk="${k}" title="Repor">×</button></div>`;
+    }
+    html += "</div>";
+  }
+  box.innerHTML = html;
+}
+const esc = (t) => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function bindInspector() {
+  const box = $("#inspector");
+  box.addEventListener("input", (e) => {
+    const t = e.target;
+    if (t.dataset.ti !== undefined) {
+      setText(Number(t.dataset.ti), t.dataset.orig, t.value);
+      const changed = t.value !== t.dataset.orig;
+      const bar = t.nextElementSibling;
+      bar.querySelector("button").disabled = !changed;
+      bar.querySelector("span").textContent = changed ? "alterado no mobile" : "original";
+      return;
+    }
+    const k = t.dataset.k;
+    if (!k) return;
+    if (t.type === "number") { if (t.value === "") return; setEdit(k, t.value + t.dataset.u); t.classList.remove("dim"); t.closest(".prop").classList.add("set"); }
+    else { setEdit(k, t.value === "original" ? null : t.value); if (t.tagName === "SELECT") t.classList.toggle("dim", !t.value || t.value === "original"); t.closest(".prop").classList.toggle("set", !!t.value && t.value !== "original"); }
+  });
+  box.addEventListener("change", (e) => { if (e.target.id === "similar") { state.similar = e.target.checked; persist(); renderInspector(); } });
+  box.addEventListener("click", (e) => {
+    const rk = e.target.dataset.rk, nav = e.target.dataset.nav, tr = e.target.dataset.textreset;
+    if (tr !== undefined) { removeText(Number(tr)); renderInspector(); return; }
+    if (rk) { setEdit(rk, null); renderInspector(); }
+    if (!nav) return;
+    if (nav === "clear") { const edits = { ...state.edits }; delete edits[targetSelector()]; state.edits = edits; persist(); applyAll(); renderInspector(); renderSections(); return; }
+    const pick = { up: selEl.parentElement, down: selEl.firstElementChild, prev: selEl.previousElementSibling, next: selEl.nextElementSibling }[nav];
+    if (pick && !["HTML", "BODY"].includes(pick.tagName)) selectEl(pick, selFrame);
+  });
+}
+
+// ---------- Secções ----------
+function topBlocks() {
+  const doc = frames()[0]?.contentDocument;
+  return doc ? [...doc.querySelectorAll("main > *")] : [];
+}
+function renderSections() {
+  const box = $("#sections"); const blocks = topBlocks();
+  if (!blocks.length) { box.innerHTML = '<div class="group"><p class="stat">A carregar…</p></div>'; return; }
+  const paths = blocks.map(cssPath);
+  const ordered = state.order.length ? [...paths].sort((a, b) => state.order.indexOf(a) - state.order.indexOf(b)) : paths;
+  const byPath = Object.fromEntries(paths.map((p, i) => [p, blocks[i]]));
+  box.innerHTML = '<div class="group"><h3>Blocos da página</h3><p class="stat">Esconde, reordena ou seleciona cada bloco. A ordem só afeta o mobile.</p><button class="btn" id="resetOrder" style="margin-top:8px">Repor ordem</button></div>' +
+    ordered.map((p, i) => {
+      const el = byPath[p]; if (!el) return "";
+      const h = el.querySelector("h1,h2,h3"); const name = el.id || (h ? h.textContent.trim().slice(0, 34) : el.className.toString().split(" ")[0] || el.tagName.toLowerCase());
+      const hidden = state.edits[p]?.display === "none";
+      return `<div class="sec ${hidden ? "hid" : ""}"><span class="name">${esc(name)}<small>${esc(el.tagName.toLowerCase())}${el.id ? "#" + esc(el.id) : ""}</small></span>
+        <button class="btn" data-sec="up" data-p="${esc(p)}" title="Subir" ${i === 0 ? "disabled" : ""}>↑</button>
+        <button class="btn" data-sec="down" data-p="${esc(p)}" title="Descer" ${i === ordered.length - 1 ? "disabled" : ""}>↓</button>
+        <button class="btn ${hidden ? "on" : ""}" data-sec="eye" data-p="${esc(p)}" title="${hidden ? "Mostrar" : "Esconder"}">${hidden ? "◌" : "●"}</button>
+        <button class="btn" data-sec="pick" data-p="${esc(p)}" title="Editar">⌖</button></div>`;
+    }).join("");
+  box.__paths = ordered;
+}
+function bindSections() {
+  $("#sections").addEventListener("click", (e) => {
+    const t = e.target.closest("button"); if (!t) return;
+    const box = $("#sections");
+    if (t.id === "resetOrder") { state.order = []; persist(); applyAll(); renderSections(); return; }
+    const p = t.dataset.p; if (!p) return;
+    const act = t.dataset.sec;
+    if (act === "pick") { const el = frames()[0].contentDocument.querySelector(p); if (el) selectEl(el, frames()[0]); return; }
+    if (act === "eye") {
+      const prev = state.edits[p] || {}; const next = { ...prev };
+      if (next.display === "none") delete next.display; else next.display = "none";
+      const edits = { ...state.edits }; if (Object.keys(next).length) edits[p] = next; else delete edits[p];
+      state.edits = edits; persist(); applyAll(); renderSections(); return;
+    }
+    const list = [...(box.__paths || [])]; const i = list.indexOf(p); const j = act === "up" ? i - 1 : i + 1;
+    if (i < 0 || j < 0 || j >= list.length) return;
+    [list[i], list[j]] = [list[j], list[i]];
+    state.order = list; persist(); applyAll(); renderSections();
+  });
+}
+
+function setTab(tab) {
+  state.tab = tab; persist();
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  $("#panel").hidden = tab !== "global"; $("#inspector").hidden = tab !== "el"; $("#sections").hidden = tab !== "secs";
+  if (tab === "el") renderInspector();
+  if (tab === "secs") renderSections();
+  markSel();
+}
+
+// ---------- Ligações ----------
+$("#device").innerHTML = Object.keys(DEVICES).map(n => `<option>${n}</option>`).join("");
+$("#device").onchange = (e) => { state.device = e.target.value; persist(); render(); };
+$("#rotate").onclick = () => { state.landscape = !state.landscape; persist(); render(); };
+$("#route").onchange = (e) => { state.route = e.target.value; persist(); frames().forEach(f => (f.src = state.route)); };
+$("#zoom").onchange = (e) => { state.zoom = e.target.value; persist(); render(); };
+$("#compare").onclick = () => { state.compare = !state.compare; persist(); render(); };
+$("#notchBtn").onclick = () => { state.notch = !state.notch; persist(); render(); };
+$("#pick").onclick = () => { state.selectMode = !state.selectMode; $("#pick").classList.toggle("on", state.selectMode); persist(); if (!state.selectMode) hoverEl?.classList.remove("lab-hover"); };
+document.querySelector(".tabs").onclick = (e) => { if (e.target.dataset.tab) setTab(e.target.dataset.tab); };
+$("#reload").onclick = () => frames().forEach(f => f.contentWindow.location.reload());
+$("#copy").onclick = async () => {
+  try { await navigator.clipboard.writeText(buildCss()); toast("CSS copiado"); }
+  catch { toast("Não foi possível copiar (precisa de HTTPS ou localhost)", true); }
+};
+$("#save").onclick = async () => {
+  try {
+    const res = await fetch("/__lab/save", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ css: buildCss(), config: state, texts: state.texts }) });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error);
+    toast("Guardado em " + data.file);
+  } catch (err) { toast("Erro ao guardar: " + err.message, true); }
+};
+addEventListener("resize", () => { clearTimeout(render.t); render.t = setTimeout(render, 150); });
+
+// Mantém o seletor de página em sincronia com a navegação dentro do iframe e repete a auditoria.
+setInterval(() => {
+  const f = frames()[0];
+  const path = f?.contentWindow?.location?.pathname;
+  if (path && path !== state.route && [...$("#route").options].some(o => o.value === path)) {
+    state.route = path; $("#route").value = path; persist();
+  }
+  if (state.audit.touch || state.audit.overflow) runAudit();
+  frames().forEach(applyTexts);
+  if (state.tab === "secs" && !$("#sections").querySelector(".sec")) renderSections();
+}, 1200);
+
+(async function init() {
+  if (!localStorage.getItem(STORE_KEY)) {
+    try { const saved = await (await fetch("/__lab/load")).json(); if (saved) state = { ...defaults(), ...saved }; } catch {}
+  }
+  buildPanel();
+  bindInspector(); bindSections();
+  $("#pick").classList.toggle("on", state.selectMode);
+  setTab(state.tab);
+  render();
+  pushLive();
+})();
+</script>
+</body>
+</html>

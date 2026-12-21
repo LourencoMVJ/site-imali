@@ -1,0 +1,20 @@
+{
+  "texts": {
+    "qr": {
+      "title": "",
+      "text": ""
+    },
+    "carteiras": {
+      "title": "",
+      "text": "Recebe também pagamentos via carteiras móveis."
+    },
+    "paylink": {
+      "title": "",
+      "text": ""
+    },
+    "advantage": {
+      "title": "Entidade e Referência",
+      "text": "Paga por banco ou carteira móvel, com ENTIDADE e REFERÊNCIA."
+    }
+  }
+}
