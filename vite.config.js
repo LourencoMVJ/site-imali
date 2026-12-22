@@ -11,7 +11,7 @@ function prefixAssetPaths(base) {
     name: "prefix-asset-paths",
     enforce: "pre",
     transform(code, id) {
-      if (base === "/" || !/\/src\/.*\.(jsx?|mjs)$/.test(id.replace(/\\/g, "/"))) return null;
+      if (base === "/" || !/\/src\/.*\.(jsx?|mjs|json)$/.test(id.replace(/\\/g, "/"))) return null;
       return code.replace(ASSET_PATH, `$1${base}$2/`);
     },
   };
